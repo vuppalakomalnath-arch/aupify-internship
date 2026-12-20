@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMIO — Concept C: Playful &amp; Gamified (Design Prototype)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fffbf5;
+      --surface: #ffffff;
+      --ink: #1e1b2e;
+      --muted: #56516d;
+      --coral: #ff6b4a;
+      --coral-deep: #c83e1f;
+      --amber: #f59e0b;
+      --teal: #0f766e;
+      --violet: #7c3aed;
+      --radius: 16px;
+      --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+      --font-sans: "DM Sans", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --hard: 4px 4px 0 #1e1b2e;
+      --hard-sm: 2px 2px 0 #1e1b2e;
+    }
+    * { box-sizing: border-box; }
+    :focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    button { font-family: inherit; cursor: pointer; }
+    .proto-banner {
+      background: #1e1b2e;
+      color: #fffbf5;
+      font-size: 12px;
+      padding: 6px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .proto-banner a { color: #fde68a; text-decoration: none; font-weight: 700; }
+    .pill-nav-wrap {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      padding: 12px 16px 0;
+      display: flex;
+      justify-content: center;
+    }
+    .pill-nav {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      box-shadow: var(--hard-sm);
+      border-radius: 999px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .pill-nav::-webkit-scrollbar { display: none; }
+    .brand-pill {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      padding: 5px 12px;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .p-btn {
+      border: 0;
+      background: transparent;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+    .p-btn:hover { color: var(--ink); background: #fef3c7; }
+    .p-btn.active { background: var(--coral); color: var(--ink); }
+    main.wrap { max-width: 1140px; margin: 0 auto; padding: 28px 20px 80px; }
+    .screen { display: none; animation: pop 0.18s ease; }
+    .screen.active { display: block; }
+    @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    h1, h2, h3 { font-family: var(--font-display); margin: 0 0 10px; line-height: 1.15; letter-spacing: -0.02em; }
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--hard);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      box-shadow: var(--hard-sm);
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.1s ease;
+    }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+    .btn-coral { background: var(--coral); color: var(--ink); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-amber { background: #fde68a; color: var(--ink); }
+    .btn-white { background: #fff; color: var(--ink); }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; }
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .hero-c {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .xp-track {
+      height: 16px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: #fef3c7;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .xp-fill { height: 100%; background: linear-gradient(90deg, var(--amber), var(--coral)); }
+    textarea.play-code {
+      width: 100%;
+      min-height: 260px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: #fffdf9;
+      color: var(--ink);
+    }
+    iframe.play-preview {
+      width: 100%;
+      min-height: 260px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .streak-dots { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .day-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 12px;
+      background: #f1f5f9;
+    }
+    .day-dot.done { background: #fde68a; }
+    .swatch { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; margin-right: 12px; }
+    .swatch i { width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--ink); display: inline-block; }
+
+    @media (max-width: 900px) {
+      .hero-c, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      main.wrap { padding: 20px 14px 64px; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="proto-banner">
+    <span><strong>CONCEPT C — Playful &amp; Gamified</strong> · Design Exploration Prototype (sample data only, no backend/payments/server runner)</span>
+    <a href="../index.html">← All Concepts &amp; Comparison</a>
+  </div>
+
+  <div class="pill-nav-wrap">
+    <nav class="pill-nav" aria-label="Prototype screens">
+      <a href="#landing" class="brand-pill" data-go="landing">☀ LUMIO</a>
+      <button type="button" class="p-btn active" data-go="landing" aria-current="page">Home</button>
+      <button type="button" class="p-btn" data-go="dashboard">Quests</button>
+      <button type="button" class="p-btn" data-go="course">Course</button>
+      <button type="button" class="p-btn" data-go="lesson">Lesson</button>
+      <button type="button" class="p-btn" data-go="playground">Code Lab</button>
+      <button type="button" class="p-btn" data-go="community">Feed</button>
+      <button type="button" class="p-btn" data-go="achievements">Badges</button>
+    </nav>
+  </div>
+
+  <main class="wrap">
+    <!-- 1. LANDING -->
+    <section class="screen active" id="screen-landing">
+      <div class="hero-c">
+        <div>
+          <span class="badge-chip" style="background:#fde68a;">Learn · Practice · Achieve · Connect</span>
+          <h1 style="font-size:clamp(34px, 5vw, 54px); margin-top:14px;">Make every coding session feel like progress.</h1>
+          <p style="font-size:17px; color:var(--muted); margin:0 0 22px;">
+            Earn verified XP, keep your daily streak alive, practice in a friendly sandbox, and share wins with a safe community of learners.
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn btn-coral" data-go="dashboard">Start My Quest →</button>
+            <button class="btn btn-amber" data-go="playground">Open Code Lab</button>
+          </div>
+        </div>
+        <div class="card" style="background:#f5f3ff;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge-chip" style="background:#ddd6fe;">Level 6 Explorer</span>
+            <strong style="font-size:14px;">🔥 9-day streak</strong>
+          </div>
+          <div style="margin-top:18px; font-family:var(--font-display); font-size:28px; font-weight:800;">1,240 XP</div>
+          <div style="font-size:13px; color:var(--muted);">260 XP to unlock Level 7</div>
+          <div class="xp-track"><div class="xp-fill" style="width:74%;"></div></div>
+          <div class="streak-dots">
+            <div class="day-dot done">M</div><div class="day-dot done">T</div><div class="day-dot done">W</div>
+            <div class="day-dot done">T</div><div class="day-dot done">F</div><div class="day-dot done">S</div><div class="day-dot">S</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:24px;">
+        <div class="card" style="background:#fef9c3;">
+          <h3>⚡ Daily Challenges</h3>
+          <p style="margin:0; font-size:14px; color:var(--muted);">Bite-sized Python, JS, Java &amp; HTML/CSS quests worth +40 verified XP.</p>
+        </div>
+        <div class="card" style="background:#ccfbf1;">
+          <h3>🛡️ Safe Community</h3>
+          <p style="margin:0; font-size:14px; color:var(--muted);">Celebrate streaks and tips with privacy defaults, blocking, and reporting.</p>
+        </div>
+        <div class="card" style="background:#fee2e2;">
+          <h3>🏅 Real Milestones</h3>
+          <p style="margin:0; font-size:14px; color:var(--muted);">Every badge and XP point comes from server-verified work—never fake clicks.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:24px;">
+        <strong style="font-size:13px;">Concept C Design-System Sheet</strong>
+        <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;">
+          <span class="swatch"><i style="background:#fffbf5"></i>Cream #FFFBF5</span>
+          <span class="swatch"><i style="background:#ff6b4a"></i>Coral #FF6B4A</span>
+          <span class="swatch"><i style="background:#f59e0b"></i>Amber #F59E0B</span>
+          <span class="swatch"><i style="background:#0f766e"></i>Teal #0F766E (5.47:1 w/ white)</span>
+          <span class="swatch"><i style="background:#7c3aed"></i>Violet #7C3AED</span>
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); margin:10px 0 0;">Font: Bricolage Grotesque + DM Sans + JetBrains Mono · Floating pill nav · Tactile 2px borders + crisp offset shadow · Coral buttons use dark ink (#1E1B2E, 5.96:1 WCAG AA).</p>
+      </div>
+    </section>
+
+    <!-- 2. DASHBOARD -->
+    <section class="screen" id="screen-dashboard">
+      <div class="card" style="margin-bottom:20px; background:#fef3c7;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; align-items:center;">
+          <div>
+            <h1 style="margin:0; font-size:30px;">Today’s Quest Board</h1>
+            <p style="margin:4px 0 0; color:var(--muted);">Complete 1 more lesson to lock in your Sunday streak! (+25 XP goal bonus)</p>
+          </div>
+          <button class="btn btn-coral" data-go="lesson">Continue Quest →</button>
+        </div>
+        <div class="xp-track"><div class="xp-fill" style="width:55%;"></div></div>
+      </div>
+      <div class="grid-3">
+        <div class="card"><strong>1. Finish CSS Grid Lesson</strong><p style="font-size:13px; color:var(--muted);">+20 XP · 10 min</p><button class="btn btn-white btn-sm" data-go="lesson">Go →</button></div>
+        <div class="card"><strong>2. Build a Greeting Card</strong><p style="font-size:13px; color:var(--muted);">+40 XP · HTML/CSS</p><button class="btn btn-teal btn-sm" data-go="playground">Code Lab</button></div>
+        <div class="card"><strong>3. Share One Study Tip</strong><p style="font-size:13px; color:var(--muted);">Community reflection</p><button class="btn btn-amber btn-sm" data-go="community">Open Feed</button></div>
+      </div>
+    </section>
+
+    <!-- 3. COURSE -->
+    <section class="screen" id="screen-course">
+      <div class="card">
+        <span class="badge-chip" style="background:#ccfbf1;">Free Course · Beginner</span>
+        <h1 style="font-size:34px; margin-top:12px;">HTML &amp; CSS Starter Journey</h1>
+        <p style="color:var(--muted);">Level up your frontend instincts through 3 interactive worlds and hands-on live-preview labs.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <button class="btn btn-coral" data-go="lesson">Start World 1</button>
+          <button class="btn btn-white" data-go="playground">Jump to Lab</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LESSON -->
+    <section class="screen" id="screen-lesson">
+      <div class="card">
+        <span class="badge-chip" style="background:#ddd6fe;">World 2 · Lesson 2</span>
+        <h1 style="font-size:30px; margin-top:10px;">CSS Grid: Build Columns Like Blocks</h1>
+        <p>Think of <code>grid-template-columns: repeat(3, 1fr)</code> as snapping three equal trays onto a board with a neat gap between them.</p>
+        <button type="button" class="btn btn-teal btn-sm" id="complete-c">Claim Lesson Complete (+20 XP preview)</button>
+        <span id="status-c" role="status" aria-live="polite" style="margin-left:12px; font-weight:700; color:var(--teal); font-size:13px;"></span>
+      </div>
+    </section>
+
+    <!-- 5. PLAYGROUND -->
+    <section class="screen" id="screen-playground">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <h1 style="margin:0; font-size:26px;">⚡ Code Lab: Card Challenge</h1>
+            <p style="margin:2px 0 0; font-size:13px; color:var(--muted);">Sandboxed HTML/CSS preview. Server Python/Java execution is not connected in this prototype.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-white btn-sm" id="reset-c">Reset</button>
+            <button class="btn btn-coral btn-sm" id="run-c">Run Preview</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="code-c" style="display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">HTML &amp; CSS EDITOR</label>
+            <textarea id="code-c" class="play-code">&lt;style&gt;
+  body { background:#fffbf5; font-family:system-ui,sans-serif; padding:20px; }
+  .badge { display:inline-block; background:#fde68a; border:2px solid #1e1b2e; padding:4px 10px; border-radius:99px; font-weight:700; font-size:12px; }
+  .box { margin-top:12px; background:#fff; border:2px solid #1e1b2e; box-shadow:4px 4px 0 #1e1b2e; padding:18px; border-radius:14px; }
+&lt;/style&gt;
+&lt;span class="badge"&gt;+40 XP QUEST&lt;/span&gt;
+&lt;div class="box"&gt;
+  &lt;h2 style="margin:0 0 6px;"&gt;You got this!&lt;/h2&gt;
+  &lt;p style="margin:0; color:#56516d;"&gt;Tweak the colors and tap Run Preview.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+          </div>
+          <div>
+            <span style="display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">LIVE PREVIEW (SANDBOXED IFRAME)</span>
+            <iframe id="preview-c" class="play-preview" sandbox="allow-scripts" title="Concept C live HTML and CSS preview"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COMMUNITY -->
+    <section class="screen" id="screen-community">
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge-chip" style="background:#fee2e2;">🎉 Milestone Win</span>
+          <p style="margin:12px 0;"><strong>Ananya R.</strong> just hit a 7-day learning streak! “Small daily quests actually worked for me.”</p>
+          <button class="btn btn-amber btn-sm c-cheer" data-n="27">👏 Cheer (27)</button>
+        </div>
+        <div class="card">
+          <span class="badge-chip" style="background:#ccfbf1;">💡 Quick Tip</span>
+          <p style="margin:12px 0;"><strong>Rohan K.</strong> shared a neat Flexbox centering snippet in the HTML &amp; CSS discussion.</p>
+          <button class="btn btn-white btn-sm c-cheer" data-n="16">👏 Cheer (16)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ACHIEVEMENTS -->
+    <section class="screen" id="screen-achievements">
+      <h1 style="font-size:32px; margin-bottom:16px;">🏅 Badge Shelf</h1>
+      <div class="grid-3">
+        <div class="card" style="background:#fef3c7;"><h3>First Spark</h3><p style="font-size:13px; color:var(--muted); margin:0;">Completed your first lesson (+20 XP).</p></div>
+        <div class="card" style="background:#ccfbf1;"><h3>Week Warrior</h3><p style="font-size:13px; color:var(--muted); margin:0;">7-day learning streak unlocked (+100 XP).</p></div>
+        <div class="card" style="background:#f1f5f9; opacity:0.65;"><h3>🔒 Challenge Ace</h3><p style="font-size:13px; color:var(--muted); margin:0;">Pass 10 verified coding challenges.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const pBtns = document.querySelectorAll('.p-btn');
+    const screens = document.querySelectorAll('.screen');
+    function go(name) {
+      screens.forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
+      pBtns.forEach(b => {
+        const isCurrent = b.dataset.go === name;
+        b.classList.toggle('active', isCurrent);
+        if (isCurrent) b.setAttribute('aria-current', 'page');
+        else b.removeAttribute('aria-current');
+      });
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    }
+    document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', (e) => { e.preventDefault(); go(el.dataset.go); }));
+    const codeC = document.getElementById('code-c');
+    const previewC = document.getElementById('preview-c');
+    const initC = codeC.value;
+    const runC = () => previewC.srcdoc = codeC.value;
+    document.getElementById('run-c').addEventListener('click', runC);
+    document.getElementById('reset-c').addEventListener('click', () => { codeC.value = initC; runC(); });
+    runC();
+    document.getElementById('complete-c').addEventListener('click', () => {
+      document.getElementById('status-c').textContent = 'Quest complete locally! (Server-verified in production)';
+    });
+    document.querySelectorAll('.c-cheer').forEach(btn => btn.addEventListener('click', () => {
+      const on = btn.dataset.on === '1';
+      const n = Number(btn.dataset.n) + (on ? -1 : 1);
+      btn.dataset.n = String(n);
+      btn.dataset.on = on ? '0' : '1';
+      btn.textContent = (on ? '👏 Cheer (' : '👏 Cheered (') + n + ')';
+    }));
+  </script>
+</body>
+</html>

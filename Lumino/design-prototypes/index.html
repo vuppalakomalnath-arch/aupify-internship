@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMIO — Design Exploration Comparison Hub (Milestone 1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.55;
+    }
+    header {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 28px 24px;
+    }
+    .inner { max-width: 1200px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: clamp(26px, 4vw, 36px); letter-spacing: -0.02em; }
+    .sub { color: #cbd5e1; margin: 0; max-width: 72ch; font-size: 15px; }
+    main { max-width: 1200px; margin: 0 auto; padding: 28px 24px 64px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.06);
+    }
+    .thumb {
+      height: 140px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .thumb-a { background: #f7f4ee; border-bottom: 1px solid #ded7ca; color: #1a1917; font-family: Georgia, serif; }
+    .thumb-b { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; }
+    .thumb-c { background: #fffbf5; border-bottom: 2px solid #1e1b2e; color: #1e1b2e; }
+    .body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .swatches { display: flex; gap: 6px; }
+    .sw { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.12); }
+    .btn {
+      margin-top: auto;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #fff;
+      background: #0f172a;
+    }
+    .btn-a { background: #2c4a3e; }
+    .btn-b { background: #2563eb; }
+    .btn-c { background: #ff6b4a; color: #1e1b2e; border: 2px solid #1e1b2e; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 28px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 13.5px;
+    }
+    th, td { padding: 12px 14px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; }
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#93c5fd; margin-bottom:6px;">LUMIO · MILESTONE 1 MANDATORY DESIGN GATE</div>
+      <h1>Three Visual Design Concepts</h1>
+      <p class="sub">
+        All three prototypes are isolated from production code, use sample data only, include all 7 required screens
+        (Landing, Dashboard, Course Detail, Lesson, Coding Playground with live HTML/CSS iframe preview, Community, Achievements),
+        and support desktop &amp; mobile layouts. No backend, payments, or server-side Python/Java runners are connected.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid-3">
+      <article class="card">
+        <div class="thumb thumb-a">
+          <span style="font-size:11px; letter-spacing:0.12em; color:#2c4a3e; font-weight:600; font-family:Inter,sans-serif;">CONCEPT A</span>
+          <strong style="font-size:22px; font-weight:400;">Editorial &amp; Minimal</strong>
+        </div>
+        <div class="body">
+          <div class="swatches">
+            <span class="sw" style="background:#f7f4ee" title="#F7F4EE"></span>
+            <span class="sw" style="background:#2c4a3e" title="#2C4A3E"></span>
+            <span class="sw" style="background:#1a1917" title="#1A1917"></span>
+            <span class="sw" style="background:#8c4f32" title="#8C4F32"></span>
+          </div>
+          <p style="margin:0; font-size:14px; color:#475569;">Calm, reading-first layout with top sticky navigation, Fraunces serif headings, hairline rules, and quiet gamification cues.</p>
+          <a class="btn btn-a" href="./concept-a/index.html">Open Concept A →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb thumb-b">
+          <span style="font-size:11px; letter-spacing:0.1em; color:#93c5fd; font-weight:700;">CONCEPT B</span>
+          <strong style="font-size:22px;">Modern &amp; Dynamic</strong>
+        </div>
+        <div class="body">
+          <div class="swatches">
+            <span class="sw" style="background:#f1f5f9" title="#F1F5F9"></span>
+            <span class="sw" style="background:#2563eb" title="#2563EB"></span>
+            <span class="sw" style="background:#0f172a" title="#0F172A"></span>
+            <span class="sw" style="background:#059669" title="#059669"></span>
+          </div>
+          <p style="margin:0; font-size:14px; color:#475569;">Persistent left sidebar, data-rich dashboard with weekly velocity bars, and a crisp dark-mode IDE split coding playground.</p>
+          <a class="btn btn-b" href="./concept-b/index.html">Open Concept B →</a>
+        </div>
+      </article>
+
+      <article class="card" style="border:2px solid #1e1b2e;">
+        <div class="thumb thumb-c">
+          <span style="font-size:11px; letter-spacing:0.08em; color:#c83e1f; font-weight:800;">CONCEPT C · ✓ SELECTED</span>
+          <strong style="font-size:22px;">Playful &amp; Gamified</strong>
+        </div>
+        <div class="body">
+          <div class="swatches">
+            <span class="sw" style="background:#fffbf5" title="#FFFBF5"></span>
+            <span class="sw" style="background:#ff6b4a" title="#FF6B4A"></span>
+            <span class="sw" style="background:#f59e0b" title="#F59E0B"></span>
+            <span class="sw" style="background:#0f766e" title="#0F766E"></span>
+          </div>
+          <p style="margin:0; font-size:14px; color:#475569;">Floating pill navigation, bold 2px tactile borders, prominent XP bars, daily quests, streak calendar, and energetic badges.</p>
+          <a class="btn btn-c" href="./concept-c/index.html">Open Selected Concept C →</a>
+        </div>
+      </article>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>Concept A — Editorial &amp; Minimal</th>
+          <th>Concept B — Modern &amp; Dynamic</th>
+          <th>Concept C — Playful &amp; Gamified</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Navigation</strong></td>
+          <td>Sticky top bar (centered editorial)</td>
+          <td>Persistent left sidebar + utility bar</td>
+          <td>Floating rounded pill navbar</td>
+        </tr>
+        <tr>
+          <td><strong>Typography</strong></td>
+          <td>Fraunces (serif) + Inter + JetBrains Mono</td>
+          <td>Plus Jakarta Sans + JetBrains Mono</td>
+          <td>Bricolage Grotesque + DM Sans + JetBrains Mono</td>
+        </tr>
+        <tr>
+          <td><strong>Best Strength</strong></td>
+          <td>Long-form reading focus, timeless premium feel</td>
+          <td>Scales cleanly for coding IDE, dashboards &amp; authoring</td>
+          <td>Strongest habit loop, XP/streak visibility &amp; motivation</td>
+        </tr>
+        <tr>
+          <td><strong>Trade-Off</strong></td>
+          <td>Gamification &amp; IDE chrome feel less energetic</td>
+          <td>More familiar SaaS structure; less distinct personality</td>
+          <td>Hard-shadow comic style may feel loud in long lessons</td>
+        </tr>
+        <tr>
+          <td><strong>Accessibility</strong></td>
+          <td>Very high contrast &amp; calm reading rhythm</td>
+          <td>Clear landmark structure &amp; focus hierarchy</td>
+          <td>High contrast; respect <code>prefers-reduced-motion</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:20px; font-size:13px; color:#475569;">
+      <strong>Decision Recorded:</strong> <strong>LUMIO</strong> brand confirmed and <strong>Concept C (Playful &amp; Gamified)</strong> selected with WCAG 2.2 AA contrast fixes (`#1E1B2E` ink on coral `#FF6B4A`, deep teal `#0F766E` with white). Ready to start Milestone 2 upon go-ahead.
+    </p>
+  </main>
+</body>
+</html>

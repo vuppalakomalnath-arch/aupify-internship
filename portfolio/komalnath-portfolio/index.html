@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Komalnath Vuppala | AI Developer | Personal Portfolio</title>
+  <meta name="description" content="Explore the portfolio of Komalnath Vuppala, an AI Developer and Computer Science Engineering student interested in artificial intelligence, intelligent applications and software development.">
+  <meta name="theme-color" content="#E7E3DA">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Komalnath Vuppala | AI Developer | Personal Portfolio">
+  <meta property="og:description" content="AI Developer and Computer Science Engineering student building intelligent applications, RAG systems, and software products.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Google Fonts: Instrument Serif (Display) & Azeret Mono (Labels, Data & Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/resume-viewer.css">
+
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- NAVIGATION BAR -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="wordmark-brand">
+        Komalnath Vuppala<span class="accent-dot">.</span>
+      </a>
+
+      <div class="header-right">
+        <nav class="primary-nav" aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="#home" class="nav-link is-active" data-section="home">Home</a></li>
+            <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+            <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+            <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+            <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+            <li><a href="#certifications" class="nav-link" data-section="certifications">Certifications</a></li>
+            <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="btn-square btn-nav-resume" data-open-resume>
+          Resume
+        </button>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          MENU
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-header">
+        <a href="#home" class="wordmark-brand">
+          Komalnath Vuppala<span class="accent-dot">.</span>
+        </a>
+        <button type="button" id="menu-close" class="btn-square btn-close-menu" aria-label="Close navigation menu" autofocus>
+          CLOSE &times;
+        </button>
+      </div>
+
+      <nav class="mobile-nav" aria-label="Mobile">
+        <ul class="mobile-nav-list">
+          <li><a href="#home" class="mobile-nav-link" data-section="home">01 / Home</a></li>
+          <li><a href="#about" class="mobile-nav-link" data-section="about">02 / About</a></li>
+          <li><a href="#skills" class="mobile-nav-link" data-section="skills">03 / Skills</a></li>
+          <li><a href="#experience" class="mobile-nav-link" data-section="experience">04 / Experience</a></li>
+          <li><a href="#projects" class="mobile-nav-link" data-section="projects">05 / Projects</a></li>
+          <li><a href="#certifications" class="mobile-nav-link" data-section="certifications">06 / Certifications</a></li>
+          <li><a href="#contact" class="mobile-nav-link" data-section="contact">07 / Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="mobile-drawer-actions">
+        <button type="button" class="btn-square btn-full" data-open-resume>VIEW RESUME</button>
+        <a href="#contact" class="btn-square btn-ink btn-full">LET'S CONNECT</a>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main-content" tabindex="-1">
+    <!-- SECTION 6: HERO – SIGNATURE SPLIT-WORDMARK DESIGN -->
+    <section id="home" class="hero-section">
+      <!-- Layered Split Wordmark & Real Portrait Cut-Out -->
+      <div class="hero-stage" aria-hidden="true">
+        <div class="hero-wordmark hero-wordmark-upper" id="hero-wordmark-upper">
+          KOMALNATH
+        </div>
+
+        <div class="hero-cutout-wrap" id="hero-cutout-wrap">
+          <img
+            src="assets/images/komalnath-portrait-cutout.png"
+            alt="Komalnath Vuppala, AI Developer"
+            width="1024"
+            height="1008"
+            class="hero-cutout"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </div>
+
+        <div class="hero-wordmark hero-wordmark-lower" id="hero-wordmark-lower">
+          VUPPALA
+        </div>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-copy" id="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-mark" aria-hidden="true"></span>
+            <span>AI DEVELOPER / COMPUTER SCIENCE ENGINEERING</span>
+          </p>
+
+          <h1 class="hero-headline">
+            Building <em class="accent-italic">Intelligent Solutions.</em> Creating Meaningful Digital Experiences.
+          </h1>
+
+          <p class="hero-intro">
+            I'm Komalnath Vuppala, an AI Developer passionate about Artificial Intelligence, intelligent automation and building practical software applications that solve real-world problems.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn-square btn-ink">EXPLORE MY WORK</a>
+            <button type="button" class="btn-square" data-open-resume>VIEW RESUME</button>
+          </div>
+        </div>
+
+        <p class="hero-caption">BASED IN HYDERABAD, INDIA / GRADUATING 2028</p>
+      </div>
+    </section>
+
+    <!-- SECTION 7: ABOUT ME & ARCHITECTURAL TECHNICAL DRAWING -->
+    <section id="about" class="section section-bone">
+      <div class="container about-layout">
+        <div class="about-left reveal">
+          <p class="section-label">01 / PROFILE</p>
+          <h2 class="section-heading">About the Developer</h2>
+          <p class="editorial-statement">
+            Curiosity drives the questions. <em class="accent-italic">Engineering</em> turns them into solutions.
+          </p>
+
+          <div class="about-bio">
+            <p>
+              I'm currently pursuing my B.Tech in Computer Science Engineering at Holy Mary Institute of Technology and Science, with an expected graduation year of 2028.
+            </p>
+            <p>
+              My interests span Artificial Intelligence, intelligent automation and full-stack development. I enjoy exploring emerging technologies and translating ideas into practical digital products.
+            </p>
+          </div>
+
+          <dl class="ruled-specs" id="about-specs-list"></dl>
+        </div>
+
+        <div class="about-right reveal">
+          <figure class="technical-figure">
+            <svg
+              viewBox="0 0 560 520"
+              class="technical-svg"
+              role="img"
+              aria-labelledby="about-diagram-title"
+            >
+              <title id="about-diagram-title">
+                Architectural technical drawing connecting Artificial Intelligence, Data, Reasoning, Software Engineering, and Product Interfaces
+              </title>
+              <!-- Fine construction grid & guide circles -->
+              <g stroke="rgba(26, 25, 23, 0.14)" stroke-width="0.75" fill="none">
+                <line x1="28" y1="60" x2="532" y2="60"/>
+                <line x1="28" y1="260" x2="532" y2="260"/>
+                <line x1="28" y1="460" x2="532" y2="460"/>
+                <line x1="120" y1="24" x2="120" y2="496"/>
+                <line x1="280" y1="24" x2="280" y2="496"/>
+                <line x1="440" y1="24" x2="440" y2="496"/>
+                <circle cx="280" cy="260" r="168" stroke-dasharray="4 4"/>
+                <circle cx="280" cy="260" r="98"/>
+                <rect x="76" y="96" width="408" height="328"/>
+              </g>
+
+              <!-- Leader lines -->
+              <g stroke="rgba(26, 25, 23, 0.45)" stroke-width="1" fill="none">
+                <polyline points="120,148 190,148 238,196"/>
+                <polyline points="440,148 370,148 322,196"/>
+                <polyline points="120,372 190,372 238,324"/>
+                <polyline points="440,372 370,372 322,324"/>
+              </g>
+
+              <!-- Primary architectural path -->
+              <path
+                d="M120 148 H280 V260 H440 V372"
+                stroke="#1A1917"
+                stroke-width="2"
+                fill="none"
+              />
+
+              <!-- Central AI Reasoning Core -->
+              <rect x="220" y="214" width="120" height="92" fill="#E7E3DA" stroke="#1A1917" stroke-width="1.5"/>
+              <line x1="220" y1="238" x2="340" y2="238" stroke="rgba(26, 25, 23, 0.25)" stroke-width="1"/>
+              <text x="280" y="230" text-anchor="middle" class="svg-label-accent">CORE / AI</text>
+              <text x="280" y="264" text-anchor="middle" class="svg-title">Reasoning</text>
+              <text x="280" y="286" text-anchor="middle" class="svg-mono-small">MODELS + CONTEXT</text>
+
+              <!-- Corner Domain Nodes -->
+              <g>
+                <rect x="64" y="120" width="112" height="56" fill="#E7E3DA" stroke="rgba(26,25,23,0.45)" stroke-width="1"/>
+                <rect x="64" y="120" width="7" height="7" fill="#9B3418"/>
+                <text x="120" y="143" text-anchor="middle" class="svg-mono-small">01 / DATA</text>
+                <text x="120" y="163" text-anchor="middle" class="svg-mono-dim">RETRIEVAL</text>
+              </g>
+
+              <g>
+                <rect x="384" y="120" width="112" height="56" fill="#E7E3DA" stroke="rgba(26,25,23,0.45)" stroke-width="1"/>
+                <rect x="384" y="120" width="7" height="7" fill="#1A1917"/>
+                <text x="440" y="143" text-anchor="middle" class="svg-mono-small">02 / INTELLIGENCE</text>
+                <text x="440" y="163" text-anchor="middle" class="svg-mono-dim">SYNTHESIS</text>
+              </g>
+
+              <g>
+                <rect x="64" y="344" width="112" height="56" fill="#E7E3DA" stroke="rgba(26,25,23,0.45)" stroke-width="1"/>
+                <rect x="64" y="344" width="7" height="7" fill="#1A1917"/>
+                <text x="120" y="367" text-anchor="middle" class="svg-mono-small">03 / SYSTEMS</text>
+                <text x="120" y="387" text-anchor="middle" class="svg-mono-dim">ENGINEERING</text>
+              </g>
+
+              <g>
+                <rect x="384" y="344" width="112" height="56" fill="#E7E3DA" stroke="rgba(26,25,23,0.45)" stroke-width="1"/>
+                <rect x="384" y="344" width="7" height="7" fill="#9B3418"/>
+                <text x="440" y="367" text-anchor="middle" class="svg-mono-small">04 / INTERFACES</text>
+                <text x="440" y="387" text-anchor="middle" class="svg-mono-dim">EXPERIENCE</text>
+              </g>
+
+              <!-- Technical corner registration marks -->
+              <text x="32" y="44" class="svg-mono-dim">FIG. 01 — SYSTEM DISCIPLINE</text>
+              <text x="528" y="44" text-anchor="end" class="svg-mono-dim">SCALE 1:1</text>
+              <text x="32" y="484" class="svg-mono-dim">HYDERABAD / 17.3850° N</text>
+              <text x="528" y="484" text-anchor="end" class="svg-label-accent">VERIFIED ARCHITECTURE</text>
+            </svg>
+            <figcaption class="figure-caption">
+              FIG. 01 — Relationship between structured data, reasoning models, software engineering, and usable product interfaces.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: PINNED STUDY – AI DEVELOPMENT -->
+    <section id="architecture-study" class="study-track">
+      <div class="study-sticky">
+        <div class="container study-inner">
+          <div class="study-header">
+            <div>
+              <p class="section-label">02 / PINNED SYSTEM STUDY</p>
+              <h2 class="section-heading">From Intelligence to <em class="accent-italic">Implementation</em></h2>
+            </div>
+            <p class="study-supporting">
+              Understanding systems. Connecting ideas. Building useful outcomes.
+            </p>
+          </div>
+
+          <div class="study-stage">
+            <svg
+              id="study-svg"
+              viewBox="0 0 1000 320"
+              class="study-svg"
+              role="img"
+              aria-labelledby="study-svg-title"
+            >
+              <title id="study-svg-title">
+                Conceptual four-stage AI application architecture diagram: Data Ingestion, Reasoning Layer, Application Layer, Human Interaction
+              </title>
+
+              <!-- Horizontal construction lines -->
+              <g stroke="rgba(26, 25, 23, 0.14)" stroke-width="1">
+                <line x1="40" y1="60" x2="960" y2="60"/>
+                <line x1="40" y1="160" x2="960" y2="160" stroke-dasharray="4 4"/>
+                <line x1="40" y1="260" x2="960" y2="260"/>
+              </g>
+
+              <!-- Stage Nodes -->
+              <g id="study-node-0" class="study-node is-active">
+                <rect x="40" y="88" width="190" height="144" fill="#E7E3DA" stroke="#1A1917" stroke-width="1.2"/>
+                <text x="58" y="116" class="svg-label-accent">01 — STAGE</text>
+                <text x="58" y="148" class="svg-title-sm">Data Ingestion</text>
+                <text x="58" y="176" class="svg-mono-small">Input &amp; information</text>
+                <text x="58" y="196" class="svg-mono-small">retrieval.</text>
+              </g>
+
+              <g id="study-node-1" class="study-node">
+                <rect x="283" y="88" width="190" height="144" fill="#E7E3DA" stroke="#1A1917" stroke-width="1.2"/>
+                <text x="301" y="116" class="svg-label-accent">02 — STAGE</text>
+                <text x="301" y="148" class="svg-title-sm">Reasoning Layer</text>
+                <text x="301" y="176" class="svg-mono-small">AI models &amp; contextual</text>
+                <text x="301" y="196" class="svg-mono-small">decision-making.</text>
+              </g>
+
+              <g id="study-node-2" class="study-node">
+                <rect x="526" y="88" width="190" height="144" fill="#E7E3DA" stroke="#1A1917" stroke-width="1.2"/>
+                <text x="544" y="116" class="svg-label-accent">03 — STAGE</text>
+                <text x="544" y="148" class="svg-title-sm">Application Layer</text>
+                <text x="544" y="176" class="svg-mono-small">Software integration</text>
+                <text x="544" y="196" class="svg-mono-small">&amp; user interfaces.</text>
+              </g>
+
+              <g id="study-node-3" class="study-node">
+                <rect x="770" y="88" width="190" height="144" fill="#E7E3DA" stroke="#1A1917" stroke-width="1.2"/>
+                <text x="788" y="116" class="svg-label-accent">04 — STAGE</text>
+                <text x="788" y="148" class="svg-title-sm">Human Interaction</text>
+                <text x="788" y="176" class="svg-mono-small">Useful product outcomes</text>
+                <text x="788" y="196" class="svg-mono-small">&amp; user feedback.</text>
+              </g>
+
+              <!-- Track Baseline & Computed Scroll Path -->
+              <line x1="135" y1="286" x2="865" y2="286" stroke="rgba(26, 25, 23, 0.22)" stroke-width="2"/>
+              <line
+                id="study-progress-line"
+                x1="135"
+                y1="286"
+                x2="865"
+                y2="286"
+                stroke="#9B3418"
+                stroke-width="2.5"
+                stroke-dasharray="730"
+                stroke-dashoffset="730"
+              />
+
+              <!-- Stage anchor ticks -->
+              <rect x="132" y="283" width="6" height="6" fill="#1A1917"/>
+              <rect x="375" y="283" width="6" height="6" fill="#1A1917"/>
+              <rect x="618" y="283" width="6" height="6" fill="#1A1917"/>
+              <rect x="862" y="283" width="6" height="6" fill="#1A1917"/>
+
+              <!-- Computed Marker inside SVG coordinate bounds (135 to 865) -->
+              <g id="study-marker" transform="translate(135, 286)">
+                <rect x="-7" y="-7" width="14" height="14" fill="#9B3418"/>
+                <rect x="-3" y="-3" width="6" height="6" fill="#DCD7CB"/>
+              </g>
+            </svg>
+
+            <!-- Computed Readouts Derived From Single 0..1 Scroll Model -->
+            <div class="study-readouts">
+              <div class="readout-cell">
+                <span class="readout-label">SYSTEM STAGE</span>
+                <span class="readout-value" id="readout-stage">01 / 04</span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-label">SCROLL PROGRESS</span>
+                <span class="readout-value" id="readout-progress">0%</span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-label">ACTIVE LAYER</span>
+                <span class="readout-value" id="readout-layer">DATA INGESTION</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="study-note">
+            Conceptual AI application architecture model synchronized to scroll progression.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: MATERIAL AND PRACTICE – TECHNICAL SKILLS -->
+    <section id="skills" class="section section-bone">
+      <div class="container two-col-editorial">
+        <div class="col-intro reveal">
+          <p class="section-label">03 / MATERIAL &amp; PRACTICE</p>
+          <h2 class="section-heading">Tools, Systems &amp; Practice</h2>
+          <p class="editorial-lead">
+            Technology is a toolkit. The real work is understanding which tools solve the problem.
+          </p>
+        </div>
+
+        <div class="col-main reveal">
+          <div class="ruled-list" id="skills-ruled-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: PROFESSIONAL EXPERIENCE -->
+    <section id="experience" class="section section-sand">
+      <div class="container">
+        <div class="section-header-inline reveal">
+          <p class="section-label">04 / TENURE</p>
+          <h2 class="section-heading">Professional Experience</h2>
+        </div>
+
+        <div class="experience-ruled-list" id="experience-list"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 11: CERTIFICATIONS AND ACHIEVEMENTS -->
+    <section id="certifications" class="section section-bone">
+      <div class="container">
+        <div class="section-header-inline reveal">
+          <p class="section-label">05 / VERIFIED RECORD</p>
+          <h2 class="section-heading">Credentials &amp; Recognition</h2>
+        </div>
+
+        <div class="credentials-sections">
+          <div class="credential-block reveal">
+            <h3 class="group-kicker">CERTIFICATIONS</h3>
+            <div class="ruled-credentials" id="certifications-list"></div>
+          </div>
+
+          <div class="credential-block reveal">
+            <h3 class="group-kicker">AWARDS &amp; RECOGNITION</h3>
+            <div class="ruled-credentials" id="awards-list"></div>
+          </div>
+
+          <div class="credential-block reveal">
+            <h3 class="group-kicker">TECHNICAL LEARNING</h3>
+            <div class="ruled-credentials" id="learning-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 12: WORK TABLE – PROJECT PORTFOLIO -->
+    <section id="projects" class="section section-sand">
+      <div class="container">
+        <div class="work-header reveal">
+          <div>
+            <p class="section-label">06 / SELECTED WORK</p>
+            <h2 class="section-heading">Selected Work</h2>
+          </div>
+          <p class="work-subtitle">
+            Independent projects and practical experiments in technology.
+          </p>
+        </div>
+
+        <div class="work-table-wrap reveal">
+          <table class="work-table">
+            <thead>
+              <tr>
+                <th scope="col">INDEX</th>
+                <th scope="col">PROJECT</th>
+                <th scope="col">DISCIPLINE</th>
+                <th scope="col">YEAR / STATUS</th>
+                <th scope="col" class="col-right">LINK</th>
+              </tr>
+            </thead>
+            <tbody id="work-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 13: CONTACT AND CLOSING SECTION -->
+    <section id="contact" class="section section-bone">
+      <div class="container contact-layout">
+        <div class="contact-left reveal">
+          <p class="section-label">07 / CORRESPONDENCE</p>
+          <h2 class="contact-heading">
+            Have an Idea <em class="accent-italic">Worth Building</em>?
+          </h2>
+          <p class="contact-lead">
+            Open to meaningful conversations, technical collaborations and opportunities in Artificial Intelligence and software development.
+          </p>
+
+          <div class="contact-cta-row">
+            <a href="mailto:vuppalakomalnath@gmail.com" class="btn-square btn-ink">SEND AN EMAIL</a>
+            <a
+              href="https://www.linkedin.com/in/komalnathv"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-square"
+            >
+              CONNECT ON LINKEDIN
+            </a>
+          </div>
+
+          <dl class="ruled-specs contact-specs">
+            <div class="spec-row">
+              <dt>EMAIL</dt>
+              <dd>
+                <a href="mailto:vuppalakomalnath@gmail.com">vuppalakomalnath@gmail.com</a>
+                <button type="button" id="copy-email-btn" class="inline-action-btn">COPY</button>
+              </dd>
+            </div>
+            <div class="spec-row">
+              <dt>GITHUB</dt>
+              <dd>
+                <a href="https://github.com/vuppalakomalnath-arch" target="_blank" rel="noopener noreferrer">
+                  github.com/vuppalakomalnath-arch
+                </a>
+              </dd>
+            </div>
+            <div class="spec-row">
+              <dt>LINKEDIN</dt>
+              <dd>
+                <a href="https://www.linkedin.com/in/komalnathv" target="_blank" rel="noopener noreferrer">
+                  linkedin.com/in/komalnathv
+                </a>
+              </dd>
+            </div>
+            <div class="spec-row">
+              <dt>LOCATION</dt>
+              <dd>Hyderabad, Telangana, India</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form id="contact-form" class="contact-form reveal" novalidate aria-labelledby="contact-form-heading">
+          <h3 id="contact-form-heading" class="form-title">DIRECT INQUIRY</h3>
+
+          <!-- Spam protection honeypot -->
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="contact-website">Website</label>
+            <input type="text" id="contact-website" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-field">
+            <label for="contact-name">FULL NAME *</label>
+            <input
+              type="text"
+              id="contact-name"
+              name="name"
+              required
+              minlength="2"
+              autocomplete="name"
+              placeholder="Your name"
+              data-error="contact-name-error"
+            >
+            <p id="contact-name-error" class="field-error" hidden>Please enter your full name (at least 2 characters).</p>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-email">EMAIL ADDRESS *</label>
+            <span id="contact-email-hint" class="field-hint">Format: name@domain.com</span>
+            <input
+              type="email"
+              id="contact-email"
+              name="email"
+              required
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="you@example.com"
+              aria-describedby="contact-email-hint"
+              data-error="contact-email-error"
+            >
+            <p id="contact-email-error" class="field-error" hidden>Please enter a valid email address.</p>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-subject">SUBJECT *</label>
+            <input
+              type="text"
+              id="contact-subject"
+              name="subject"
+              required
+              minlength="3"
+              placeholder="Collaboration, AI project, or internship"
+              data-error="contact-subject-error"
+            >
+            <p id="contact-subject-error" class="field-error" hidden>Please enter a subject (at least 3 characters).</p>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-message">MESSAGE *</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="5"
+              required
+              minlength="10"
+              placeholder="Write your message..."
+              data-error="contact-message-error"
+            ></textarea>
+            <p id="contact-message-error" class="field-error" hidden>Please enter a message (at least 10 characters).</p>
+          </div>
+
+          <div id="contact-feedback" class="form-feedback" aria-live="polite" hidden></div>
+
+          <button type="submit" id="contact-submit" class="btn-square btn-ink btn-full">
+            SEND MESSAGE
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 14: FINAL WORDMARK FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-strip">
+        <p>&copy; 2026 Komalnath Vuppala. All Rights Reserved.</p>
+
+        <div class="footer-strip-links">
+          <a href="mailto:vuppalakomalnath@gmail.com">vuppalakomalnath@gmail.com</a>
+          <a href="https://github.com/vuppalakomalnath-arch" target="_blank" rel="noopener noreferrer">GITHUB</a>
+          <a href="https://www.linkedin.com/in/komalnathv" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+          <button type="button" class="footer-link-btn" data-open-resume>RESUME</button>
+          <button type="button" id="footer-top-btn" class="footer-link-btn">BACK TO TOP &uarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-wordmark-wrap" aria-hidden="true">
+      <div class="footer-wordmark">KOMALNATH VUPPALA</div>
+    </div>
+  </footer>
+
+  <!-- Dedicated Full-Screen Editorial HTML Resume Viewer -->
+  <dialog id="resume-viewer" class="resume-viewer" aria-labelledby="resume-viewer-title">
+    <div class="resume-toolbar">
+      <div class="resume-toolbar-left">
+        <button
+          type="button"
+          id="resume-close-btn"
+          class="resume-close-btn"
+          aria-label="Close resume viewer"
+          autofocus
+        >
+          &times;
+        </button>
+        <span id="resume-viewer-title" class="resume-toolbar-label">KOMALNATH VUPPALA / RESUME</span>
+      </div>
+
+      <div class="resume-toolbar-right">
+        <a
+          id="resume-download-btn"
+          href="assets/documents/Komalnath_Vuppala_Resume.pdf"
+          download="Komalnath_Vuppala_Resume.pdf"
+          class="btn-square btn-ink btn-toolbar"
+        >
+          DOWNLOAD ORIGINAL PDF
+        </a>
+        <button type="button" id="resume-print-btn" class="btn-square btn-toolbar">
+          PRINT RESUME
+        </button>
+      </div>
+    </div>
+
+    <div class="resume-scroll-area" id="resume-scroll-area">
+      <article id="resume-document" class="resume-document" aria-label="Resume of Komalnath Vuppala"></article>
+    </div>
+  </dialog>
+
+  <!-- Project Detail Modal (Editorial Hairline Style) -->
+  <dialog id="detail-modal" class="detail-modal" closedby="any" aria-labelledby="detail-modal-title">
+    <div class="detail-modal-card">
+      <div class="detail-modal-header">
+        <span id="detail-modal-badge" class="detail-modal-badge">PROJECT RECORD</span>
+        <button type="button" id="detail-modal-close" class="btn-square btn-toolbar" aria-label="Close project details" autofocus>
+          CLOSE &times;
+        </button>
+      </div>
+      <div id="detail-modal-body" class="detail-modal-body">
+        <h1 id="detail-modal-title" class="detail-modal-title">Project</h1>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="sr-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

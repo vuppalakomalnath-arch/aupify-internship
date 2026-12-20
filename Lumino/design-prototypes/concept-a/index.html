@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMIO — Concept A: Editorial &amp; Minimal (Design Prototype)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --surface: #fffdf9;
+      --ink: #1a1917;
+      --muted: #5d584f;
+      --line: #ded7ca;
+      --accent: #2c4a3e;
+      --accent-soft: #e6ede9;
+      --warm: #8c4f32;
+      --radius: 4px;
+      --font-serif: "Fraunces", Georgia, serif;
+      --font-sans: "Inter", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a, button { font-family: inherit; }
+    button { cursor: pointer; }
+    .proto-banner {
+      background: #1a1917;
+      color: #f7f4ee;
+      font-size: 12px;
+      padding: 7px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .proto-banner a { color: #d4e3db; text-decoration: none; font-weight: 500; }
+    .proto-banner a:hover { text-decoration: underline; }
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 244, 238, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 22px;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: inline-grid;
+      place-items: center;
+    }
+    nav.screen-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    nav.screen-nav::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { color: var(--ink); border-color: var(--line); }
+    .nav-btn.active {
+      background: var(--accent);
+      color: #fffdf9;
+    }
+    main.container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    .screen { display: none; animation: fadeIn 0.2s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      line-height: 1.18;
+      margin: 0 0 12px;
+      letter-spacing: -0.015em;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+    .lead { color: var(--muted); font-size: 17px; max-width: 60ch; margin: 0 0 24px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: var(--radius);
+      border: 1px solid var(--ink);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fffdf9; }
+    .btn-primary:hover { background: #1f362d; }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--ink); }
+    .btn-sm { padding: 7px 12px; font-size: 13px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .rule { border: 0; border-top: 1px solid var(--line); margin: 36px 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+      padding: 28px 0 40px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero h1 { font-size: clamp(38px, 5vw, 60px); }
+    .hero-aside {
+      border-left: 1px solid var(--line);
+      padding-left: 32px;
+    }
+    .meta-line { font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: var(--bg);
+    }
+    .pill-accent { background: var(--accent-soft); border-color: #c5d6cd; color: var(--accent); font-weight: 500; }
+    .progress-track {
+      height: 5px;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill { height: 100%; background: var(--accent); }
+    .course-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+    }
+    .course-row:last-child { border-bottom: 0; }
+    .lesson-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+    }
+    .syllabus-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .syllabus-item.active { color: var(--ink); font-weight: 600; background: var(--accent-soft); }
+    .playground-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    textarea.code-input {
+      width: 100%;
+      min-height: 290px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.5;
+      background: #faf8f4;
+      color: var(--ink);
+      resize: vertical;
+    }
+    iframe.preview-frame {
+      width: 100%;
+      min-height: 290px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+    .post-card { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .post-card:last-child { border-bottom: 0; }
+    .badge-item {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .badge-item.locked { opacity: 0.55; }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+    .swatch { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+    .swatch i { width: 22px; height: 22px; border-radius: 3px; border: 1px solid var(--line); display: inline-block; }
+
+    @media (max-width: 900px) {
+      .hero, .grid-3, .grid-4, .lesson-layout, .playground-grid { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .hero-aside { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 24px; }
+      .topbar-inner { flex-direction: column; align-items: flex-start; padding: 12px 16px; }
+      nav.screen-nav { width: 100%; }
+      main.container { padding: 24px 16px 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="proto-banner">
+    <span><strong>CONCEPT A — Editorial &amp; Minimal</strong> · Design Exploration Prototype (sample data only, no backend/payments/server runner)</span>
+    <a href="../index.html">← All Concepts &amp; Comparison</a>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#landing" class="brand" data-go="landing">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="#f7f4ee"/></svg>
+        </span>
+        LUMIO
+      </a>
+      <nav class="screen-nav" aria-label="Prototype screens">
+        <button class="nav-btn active" data-go="landing">Landing</button>
+        <button class="nav-btn" data-go="dashboard">Dashboard</button>
+        <button class="nav-btn" data-go="course">Course Detail</button>
+        <button class="nav-btn" data-go="lesson">Lesson</button>
+        <button class="nav-btn" data-go="playground">Playground</button>
+        <button class="nav-btn" data-go="community">Community</button>
+        <button class="nav-btn" data-go="achievements">Achievements</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. LANDING -->
+    <section class="screen active" id="screen-landing">
+      <div class="hero">
+        <div>
+          <span class="eyebrow">Individual Learning Platform</span>
+          <h1>Quiet focus for learners who build lasting skill.</h1>
+          <p class="lead">
+            Learn. Practice. Achieve. Connect. Structured courses, an integrated coding playground,
+            verified progress, and a privacy-first learner community—without clutter or noise.
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn btn-primary" data-go="dashboard">Open Learner Desk</button>
+            <button class="btn btn-outline" data-go="course">Browse Featured Course</button>
+            <button class="btn btn-outline" data-go="playground">Try Code Playground</button>
+          </div>
+        </div>
+        <aside class="hero-aside">
+          <p class="eyebrow">Editorial Ethos</p>
+          <p style="font-family:var(--font-serif); font-size:21px; margin:0 0 14px;">
+            “Depth beats distraction. Every lesson reads like a thoughtfully edited journal.”
+          </p>
+          <div class="meta-line">
+            <span>5 Languages</span>
+            <span>·</span>
+            <span>Privacy by default</span>
+            <span>·</span>
+            <span>Verified XP ledger</span>
+          </div>
+        </aside>
+      </div>
+
+      <div style="margin-top:40px;">
+        <span class="eyebrow">Selected Tracks</span>
+        <div class="grid-3" style="margin-top:8px;">
+          <article class="card">
+            <span class="pill pill-accent">Beginner · Free</span>
+            <h3 style="margin-top:12px;">Foundations of Modern HTML &amp; CSS</h3>
+            <p style="color:var(--muted); font-size:14px;">Semantic structure, accessible layout systems, and calm typographic hierarchy.</p>
+            <button class="btn btn-outline btn-sm" data-go="course">View syllabus →</button>
+          </article>
+          <article class="card">
+            <span class="pill">Intermediate · ₹1,499</span>
+            <h3 style="margin-top:12px;">Python Problem Solving &amp; Data Structures</h3>
+            <p style="color:var(--muted); font-size:14px;">Clean reasoning, complexity analysis, and server-verified practice challenges.</p>
+            <button class="btn btn-outline btn-sm" data-go="course">View syllabus →</button>
+          </article>
+          <article class="card">
+            <span class="pill">Intermediate · Free</span>
+            <h3 style="margin-top:12px;">JavaScript Essentials for Interactive Web</h3>
+            <p style="color:var(--muted); font-size:14px;">DOM patterns, async workflows, and safe client-side state architecture.</p>
+            <button class="btn btn-outline btn-sm" data-go="course">View syllabus →</button>
+          </article>
+        </div>
+      </div>
+
+      <hr class="rule" />
+      <div class="card">
+        <span class="eyebrow">Concept A Design-System Sheet</span>
+        <div class="grid-3" style="margin-top:8px;">
+          <div>
+            <strong style="font-size:13px;">Palette</strong>
+            <div class="swatch-row">
+              <span class="swatch"><i style="background:#f7f4ee"></i>Paper #F7F4EE</span>
+              <span class="swatch"><i style="background:#2c4a3e"></i>Forest #2C4A3E</span>
+              <span class="swatch"><i style="background:#1a1917"></i>Ink #1A1917</span>
+              <span class="swatch"><i style="background:#8c4f32"></i>Clay #8C4F32</span>
+            </div>
+          </div>
+          <div>
+            <strong style="font-size:13px;">Typography</strong>
+            <p style="font-size:13px; color:var(--muted); margin:6px 0 0;">Display: Fraunces (serif) · Body: Inter · Code: JetBrains Mono</p>
+          </div>
+          <div>
+            <strong style="font-size:13px;">Signature Traits</strong>
+            <p style="font-size:13px; color:var(--muted); margin:6px 0 0;">4px radius, 1px hairline rules, no heavy shadows, understated XP &amp; streak cues.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DASHBOARD -->
+    <section class="screen" id="screen-dashboard">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:28px;">
+        <div>
+          <span class="eyebrow">Learner Desk</span>
+          <h1 style="font-size:36px; margin-bottom:4px;">Good evening, Aarav.</h1>
+          <p class="lead" style="margin:0; font-size:15px;">You have 2 lessons left to finish this week’s quiet goal.</p>
+        </div>
+        <button class="btn btn-primary" data-go="lesson">Resume Lesson 4 →</button>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:28px;">
+        <div class="card"><span class="eyebrow">Active Streak</span><div style="font-family:var(--font-serif); font-size:30px;">9 days</div><span class="meta-line">UTC+5:30 boundary</span></div>
+        <div class="card"><span class="eyebrow">Verified XP</span><div style="font-family:var(--font-serif); font-size:30px;">1,240</div><span class="meta-line">Level 6 · Scholar</span></div>
+        <div class="card"><span class="eyebrow">Lessons Done</span><div style="font-family:var(--font-serif); font-size:30px;">18 / 26</div><span class="meta-line">Across 3 courses</span></div>
+        <div class="card"><span class="eyebrow">Daily Goal</span><div style="font-family:var(--font-serif); font-size:30px;">1 / 2</div><div class="progress-track"><div class="progress-fill" style="width:50%"></div></div></div>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">In Progress</span>
+        <div class="course-row">
+          <div>
+            <strong>Foundations of Modern HTML &amp; CSS</strong>
+            <div class="meta-line">Module 2 · Accessible Grid Layouts · 68% complete</div>
+            <div class="progress-track" style="max-width:420px;"><div class="progress-fill" style="width:68%"></div></div>
+          </div>
+          <button class="btn btn-outline btn-sm" data-go="lesson">Continue</button>
+        </div>
+        <div class="course-row">
+          <div>
+            <strong>Python Problem Solving &amp; Data Structures</strong>
+            <div class="meta-line">Module 1 · Lists &amp; Dictionaries · 32% complete</div>
+            <div class="progress-track" style="max-width:420px;"><div class="progress-fill" style="width:32%"></div></div>
+          </div>
+          <button class="btn btn-outline btn-sm" data-go="playground">Open Lab</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COURSE DETAILS -->
+    <section class="screen" id="screen-course">
+      <span class="eyebrow">Course Detail · Web Craft</span>
+      <div class="hero" style="padding-top:8px;">
+        <div>
+          <h1 style="font-size:42px;">Foundations of Modern HTML &amp; CSS</h1>
+          <p class="lead">A calm, hands-on introduction to semantic HTML, responsive layout systems, typography, and accessible interfaces.</p>
+          <div class="meta-line" style="margin-bottom:24px;">
+            <span class="pill pill-accent">Free Enrollment</span>
+            <span>Beginner</span>
+            <span>·</span>
+            <span>6 hrs 20 min</span>
+            <span>·</span>
+            <span>Instructor: Meera Nair (sample)</span>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn btn-primary" data-go="lesson">Start Learning</button>
+            <button class="btn btn-outline" data-go="playground">Preview Coding Lab</button>
+          </div>
+        </div>
+        <div class="card">
+          <strong style="font-family:var(--font-serif); font-size:20px;">What you will learn</strong>
+          <ul style="padding-left:18px; color:var(--muted); font-size:14px;">
+            <li>Semantic landmarks, forms, and accessible focus states</li>
+            <li>CSS Grid &amp; Flexbox responsive architecture</li>
+            <li>Design tokens with custom properties</li>
+            <li>Live HTML/CSS preview exercises inside LUMIO</li>
+          </ul>
+          <p style="font-size:12px; color:var(--muted); margin:12px 0 0;">Reviews shown only from verified enrolled learners (none fabricated here).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LESSON LEARNING -->
+    <section class="screen" id="screen-lesson">
+      <div class="lesson-layout">
+        <aside class="card" style="padding:16px;">
+          <span class="eyebrow" style="margin-bottom:8px;">Module 2 · Layouts</span>
+          <button class="syllabus-item" data-lesson="1">1. Semantic landmarks <span>✓</span></button>
+          <button class="syllabus-item active" data-lesson="2">2. CSS Grid fundamentals <span>Reading</span></button>
+          <button class="syllabus-item" data-lesson="3">3. Responsive breakpoints <span>○</span></button>
+          <button class="syllabus-item" data-go="playground">4. Lab: Editorial card <span>Code →</span></button>
+        </aside>
+        <article class="card">
+          <span class="eyebrow">Lesson 2 of 4 · Article &amp; Practice</span>
+          <h1 style="font-size:34px;">CSS Grid Fundamentals</h1>
+          <p>
+            CSS Grid lets you compose two-dimensional layouts with predictable breathing room. Instead of nesting fragile float hacks,
+            define explicit column tracks with <code>repeat()</code> and <code>minmax()</code>.
+          </p>
+          <pre style="background:#f3efe6; border:1px solid var(--line); border-radius:4px; padding:16px; overflow:auto; font-family:var(--font-mono); font-size:13px;">.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}</pre>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:24px; padding-top:16px; border-top:1px solid var(--line);">
+            <button class="btn btn-outline btn-sm" id="btn-complete-a">Mark Lesson Complete (+20 XP preview)</button>
+            <span id="complete-status-a" style="font-size:13px; color:var(--accent);"></span>
+          </div>
+          <div style="margin-top:24px;">
+            <label for="notes-a" style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Private Lesson Notes (local prototype state)</label>
+            <textarea id="notes-a" class="code-input" style="min-height:90px; font-family:var(--font-sans);" placeholder="Write a private reflection or bookmark note..."></textarea>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. CODING PLAYGROUND -->
+    <section class="screen" id="screen-playground">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+        <div>
+          <span class="eyebrow">Integrated Playground · Sandboxed Preview</span>
+          <h1 style="font-size:34px; margin:0;">Challenge: Build an Editorial Card</h1>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="run-a">Run Live Preview</button>
+          <button class="btn btn-outline btn-sm" id="reset-a">Reset Code</button>
+        </div>
+      </div>
+      <p style="font-size:13px; color:var(--warm); margin:0 0 16px;">
+        HTML/CSS runs in a sandboxed <code>&lt;iframe sandbox="allow-scripts"&gt;</code>. Server-side Python/Java grading is <strong>not connected</strong> in this design prototype.
+      </p>
+      <div class="playground-grid">
+        <div>
+          <label for="code-a" style="font-size:12px; font-weight:600; color:var(--muted); display:block; margin-bottom:6px;">HTML &amp; CSS EDITOR</label>
+          <textarea id="code-a" class="code-input">&lt;style&gt;
+  body { font-family: Georgia, serif; background:#f7f4ee; padding:24px; color:#1a1917; }
+  .card { background:#fffdf9; border:1px solid #ded7ca; padding:20px; border-radius:4px; }
+  h2 { margin:0 0 8px; color:#2c4a3e; }
+&lt;/style&gt;
+&lt;div class="card"&gt;
+  &lt;h2&gt;Hello from LUMIO&lt;/h2&gt;
+  &lt;p&gt;Edit this card and click Run Live Preview.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+        </div>
+        <div>
+          <span style="font-size:12px; font-weight:600; color:var(--muted); display:block; margin-bottom:6px;">LIVE PREVIEW (ISOLATED IFRAME)</span>
+          <iframe id="preview-a" class="preview-frame" sandbox="allow-scripts" title="HTML CSS live preview"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COMMUNITY -->
+    <section class="screen" id="screen-community">
+      <div class="grid-2" style="grid-template-columns: 1.4fr 0.6fr;">
+        <div class="card">
+          <span class="eyebrow">Learner Community · Privacy-First</span>
+          <h1 style="font-size:32px;">Study Notes &amp; Reflections</h1>
+          <article class="post-card">
+            <div class="meta-line"><strong>Ananya R.</strong><span>·</span><span>2h ago</span><span>·</span><span class="pill">HTML &amp; CSS</span></div>
+            <p style="margin:10px 0;">Switching from nested divs to a single CSS Grid cut my lesson template code in half.</p>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-outline btn-sm like-btn" data-count="14">Helpful · 14</button>
+              <button class="btn btn-outline btn-sm">Reply</button>
+              <button class="btn btn-outline btn-sm" style="color:var(--muted);">Report</button>
+            </div>
+          </article>
+          <article class="post-card">
+            <div class="meta-line"><strong>Rohan K.</strong><span>·</span><span>Yesterday</span><span>·</span><span class="pill">Python</span></div>
+            <p style="margin:10px 0;">Finally understood why hash maps drop lookup time from O(n) to O(1) average. Happy to share notes.</p>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-outline btn-sm like-btn" data-count="22">Helpful · 22</button>
+              <button class="btn btn-outline btn-sm">Reply</button>
+            </div>
+          </article>
+        </div>
+        <aside class="card">
+          <span class="eyebrow">Privacy Notice</span>
+          <p style="font-size:14px; color:var(--muted);">Only your chosen display name, optional bio, and public achievements are visible. Email, enrollments, and private notes stay hidden by default.</p>
+          <button class="btn btn-outline btn-sm" style="width:100%; justify-content:center;">Manage Privacy Settings</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7. ACHIEVEMENTS -->
+    <section class="screen" id="screen-achievements">
+      <span class="eyebrow">Achievements · Calm Progress</span>
+      <h1 style="font-size:36px;">Milestones &amp; Badges</h1>
+      <p class="lead">Earned strictly through server-verified lessons, quizzes, and coding challenges. Leaderboards are opt-in.</p>
+      <div class="grid-3">
+        <div class="badge-item">
+          <span class="pill pill-accent">Unlocked</span>
+          <h3 style="margin-top:12px;">First Chapter</h3>
+          <p style="font-size:13px; color:var(--muted); margin:0;">Completed your first verified course lesson (+20 XP).</p>
+        </div>
+        <div class="badge-item">
+          <span class="pill pill-accent">Unlocked</span>
+          <h3 style="margin-top:12px;">Seven-Day Rhythm</h3>
+          <p style="font-size:13px; color:var(--muted); margin:0;">Maintained a 7-day learning streak (+100 XP).</p>
+        </div>
+        <div class="badge-item locked">
+          <span class="pill">Locked</span>
+          <h3 style="margin-top:12px;">Clean Solver</h3>
+          <p style="font-size:13px; color:var(--muted); margin:0;">Pass 10 coding challenges in the Practice Lab.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const screens = document.querySelectorAll('.screen');
+    function go(name) {
+      screens.forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
+      navBtns.forEach(b => b.classList.toggle('active', b.dataset.go === name));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('[data-go]').forEach(el => {
+      el.addEventListener('click', (e) => { e.preventDefault(); go(el.dataset.go); });
+    });
+
+    const codeA = document.getElementById('code-a');
+    const previewA = document.getElementById('preview-a');
+    const initialA = codeA.value;
+    function runPreview() { previewA.srcdoc = codeA.value; }
+    document.getElementById('run-a').addEventListener('click', runPreview);
+    document.getElementById('reset-a').addEventListener('click', () => { codeA.value = initialA; runPreview(); });
+    runPreview();
+
+    document.getElementById('btn-complete-a').addEventListener('click', () => {
+      document.getElementById('complete-status-a').textContent = 'Marked complete locally (server-verified in production).';
+    });
+    document.querySelectorAll('.like-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const liked = btn.dataset.liked === '1';
+        const c = Number(btn.dataset.count) + (liked ? -1 : 1);
+        btn.dataset.count = String(c);
+        btn.dataset.liked = liked ? '0' : '1';
+        btn.textContent = (liked ? 'Helpful · ' : 'Helpful ✓ · ') + c;
+      });
+    });
+  </script>
+</body>
+</html>

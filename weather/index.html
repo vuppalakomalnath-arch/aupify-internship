@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atmosphere — Live Weather Forecast</title>
+  <meta name="description" content="Samsung Weather-inspired desktop forecasting interface powered by live Open-Meteo telemetry with dynamic atmospheric photography, continuous hourly spline curves, and 7-day day/night outlooks.">
+  <meta name="theme-color" content="#061D52">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Google Fonts: Plus Jakarta Sans (weight 200-700 for thin One UI temperature figures) & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons (UI action & telemetry glyphs) -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to weather forecast</a>
+
+  <!-- Immersive Samsung Weather-Inspired Global Canvas -->
+  <div class="app-shell">
+    <!-- Floating Translucent Top Controls -->
+    <header class="top-bar">
+      <div class="container top-bar-inner">
+        <a href="#hero-weather" class="brand" aria-label="Atmosphere Home">
+          <span class="brand-glyph" aria-hidden="true">
+            <i data-lucide="menu"></i>
+          </span>
+          <span class="brand-name">Atmosphere</span>
+        </a>
+
+        <search class="city-search-wrap">
+          <form id="city-search-form" class="city-search-form" autocomplete="off" role="search">
+            <label for="city-search-input" class="visually-hidden">Search weather by city</label>
+            <span class="search-icon" aria-hidden="true">
+              <i data-lucide="search"></i>
+            </span>
+            <input
+              type="search"
+              id="city-search-input"
+              name="city"
+              placeholder="Search city..."
+              aria-label="Search city"
+              aria-autocomplete="list"
+              aria-controls="search-results"
+              aria-expanded="false"
+              spellcheck="false"
+            >
+            <button type="submit" class="search-submit-btn">Search</button>
+          </form>
+
+          <ul id="search-results" class="search-results" role="listbox" aria-label="Matching cities" hidden></ul>
+        </search>
+
+        <div class="top-bar-actions">
+          <button type="button" id="locate-btn" class="action-btn" title="Use current location">
+            <i data-lucide="locate-fixed" aria-hidden="true"></i>
+            <span>Use Location</span>
+          </button>
+
+          <button
+            type="button"
+            id="unit-toggle"
+            class="unit-toggle"
+            aria-pressed="false"
+            aria-label="Switch temperature unit between Celsius and Fahrenheit"
+          >
+            <span class="unit-option is-active" data-unit="C">&deg;C</span>
+            <span class="unit-sep" aria-hidden="true">/</span>
+            <span class="unit-option" data-unit="F">&deg;F</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <!-- Dynamic Weather-Responsive Hero Section -->
+      <section
+        id="hero-weather"
+        class="hero-weather"
+        data-weather-state="clear-day"
+        aria-labelledby="location-name"
+      >
+        <!-- Dual Cross-Fading Atmospheric Sky Layers + Gradient Fallback -->
+        <div class="hero-backdrop" aria-hidden="true">
+          <img id="hero-bg-a" class="hero-bg-img is-active" src="" alt="" decoding="async">
+          <img id="hero-bg-b" class="hero-bg-img" src="" alt="" decoding="async">
+          <canvas id="weather-canvas" class="weather-canvas"></canvas>
+          <div class="hero-scrim"></div>
+          <div class="hero-fade-bottom"></div>
+        </div>
+
+        <div class="container hero-content-wrap">
+          <!-- Status / Loading / Location / Error Banner -->
+          <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden>
+            <span id="status-message"></span>
+            <button type="button" id="retry-btn" class="retry-btn" hidden>Retry</button>
+          </div>
+
+          <div class="hero-samsung-grid" id="hero-grid" aria-busy="true">
+            <div class="hero-primary">
+              <!-- Location Pin + Prominent City Name -->
+              <div class="location-heading-row">
+                <span class="location-pin-icon" aria-hidden="true">
+                  <i data-lucide="map-pin"></i>
+                </span>
+                <h1 id="location-name" class="location-name">Loading location...</h1>
+              </div>
+
+              <div class="location-sub-row">
+                <span id="location-region" class="location-region">Fetching live meteorological telemetry</span>
+                <span class="meta-dot" aria-hidden="true">&middot;</span>
+                <span class="local-time" id="local-time">--:--</span>
+              </div>
+
+              <!-- Oversized Samsung Temperature Typography -->
+              <div class="hero-temp-block">
+                <span id="current-temp" class="current-temp">--&deg;</span>
+              </div>
+
+              <!-- Weather Condition Immediately Below Temperature -->
+              <div class="hero-condition-row">
+                <span id="condition-icon" class="condition-icon" aria-hidden="true"></span>
+                <span id="condition-text" class="condition-text">--</span>
+              </div>
+
+              <!-- High / Low & Feels-Like Cluster at Base of Hero -->
+              <div class="hero-bottom-meta">
+                <p id="high-low-text" class="high-low-text">&uarr; --&deg; / &darr; --&deg;</p>
+                <p class="feels-like-line">Feels like <span id="feels-like-temp">--&deg;</span></p>
+                <ul id="insights-list" class="insights-list" aria-label="Live weather insights"></ul>
+              </div>
+            </div>
+
+            <!-- Subtle Desktop Atmospheric Indicator on Opposite Side of Sky Scene -->
+            <div class="hero-atmosphere-meta">
+              <span class="condition-pill" id="weather-state-pill">
+                <i data-lucide="sparkles" aria-hidden="true"></i>
+                <span id="day-night-label">Loading...</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rounded Translucent Dark-Blue Panels Section -->
+      <section class="panels-section">
+        <div class="container samsung-panels-stack">
+          <!-- Panel 1: Samsung Hourly Forecast Timeline + Continuous SVG Curve -->
+          <article class="oneui-panel panel-hourly">
+            <div class="hourly-panel-top">
+              <p id="hourly-summary" class="hourly-summary">Loading hourly weather overview...</p>
+              <div class="hourly-nav-controls">
+                <span class="hourly-range-badge">24-hour forecast</span>
+                <div class="hourly-scroll-btns">
+                  <button type="button" id="hourly-prev" class="icon-circle-btn" aria-label="Scroll hourly forecast earlier">
+                    <i data-lucide="chevron-left" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" id="hourly-next" class="icon-circle-btn" aria-label="Scroll hourly forecast later">
+                    <i data-lucide="chevron-right" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-divider" aria-hidden="true"></div>
+
+            <div class="hourly-timeline-viewport" id="hourly-scroll-container" tabindex="0" aria-label="24-hour temperature and precipitation timeline">
+              <div class="hourly-timeline-track" id="hourly-timeline-track">
+                <!-- Evenly spaced forecast times, icons & precip probabilities -->
+                <div class="hourly-strip" id="hourly-strip"></div>
+
+                <!-- Aligned thin SVG spline curve with circular markers & temperature labels -->
+                <div class="hourly-chart-wrap">
+                  <svg
+                    id="hourly-svg-chart"
+                    class="hourly-svg-chart"
+                    viewBox="0 0 1632 108"
+                    role="img"
+                    aria-label="24-hour continuous temperature trend graph"
+                  ></svg>
+                </div>
+              </div>
+            </div>
+            <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+          </article>
+
+          <!-- Desktop Adaptation: Balanced Two-Column Layout -->
+          <div class="samsung-desktop-split">
+            <!-- Left Column: Clean 7-Day Vertical Outlook (No Individual Cards per Day) -->
+            <article class="oneui-panel panel-daily">
+              <div class="panel-header-simple">
+                <h2 class="panel-title">7-day forecast</h2>
+                <span class="panel-sub-label">Day &amp; night outlook</span>
+              </div>
+
+              <ul id="daily-list" class="daily-list"></ul>
+            </article>
+
+            <!-- Right Column: Dedicated Sunrise/Sunset Panel + Additional Atmospheric Metrics -->
+            <div class="samsung-right-column">
+              <!-- Dedicated Sunrise / Sunset Panel -->
+              <article class="oneui-panel panel-sun">
+                <div class="sun-panel-grid">
+                  <div class="sun-panel-copy">
+                    <p class="sun-kicker">
+                      <i data-lucide="sunrise" aria-hidden="true"></i>
+                      <span id="sun-prompt-label">Solar cycle</span>
+                    </p>
+                    <h2 id="sun-headline" class="sun-headline">Sunrise &amp; Sunset</h2>
+                    <p id="sun-subnote" class="sun-subnote">Calculating daylight schedule...</p>
+                  </div>
+
+                  <div class="sun-arc-wrap">
+                    <svg
+                      id="sun-arc-svg"
+                      class="sun-arc-svg"
+                      viewBox="0 0 220 96"
+                      role="img"
+                      aria-label="Curved sun position illustration between sunrise and sunset"
+                    ></svg>
+                    <div class="sun-times-bar">
+                      <span id="sunrise-time" class="sun-endpoint-time">--:--</span>
+                      <span id="sunset-time" class="sun-endpoint-time">--:--</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Additional Weather Telemetry Panel -->
+              <section class="telemetry-grid" aria-label="Additional atmospheric conditions">
+                <article class="oneui-panel metric-tile">
+                  <div class="metric-header">
+                    <i data-lucide="droplets" aria-hidden="true"></i>
+                    <span>Humidity</span>
+                  </div>
+                  <p class="metric-value" id="metric-humidity">--%</p>
+                  <p class="metric-sub" id="metric-humidity-note">Relative moisture</p>
+                </article>
+
+                <article class="oneui-panel metric-tile">
+                  <div class="metric-header">
+                    <i data-lucide="wind" aria-hidden="true"></i>
+                    <span>Wind</span>
+                  </div>
+                  <p class="metric-value" id="metric-wind">-- km/h</p>
+                  <p class="metric-sub" id="metric-wind-note">Direction &amp; gusts</p>
+                </article>
+
+                <article class="oneui-panel metric-tile">
+                  <div class="metric-header">
+                    <i data-lucide="sun" aria-hidden="true"></i>
+                    <span>UV Index</span>
+                  </div>
+                  <p class="metric-value" id="metric-uv">--</p>
+                  <p class="metric-sub" id="metric-uv-note">Solar exposure</p>
+                </article>
+
+                <article class="oneui-panel metric-tile">
+                  <div class="metric-header">
+                    <i data-lucide="eye" aria-hidden="true"></i>
+                    <span>Visibility</span>
+                  </div>
+                  <p class="metric-value" id="metric-visibility">-- km</p>
+                  <p class="metric-sub" id="metric-visibility-note">Atmospheric clarity</p>
+                </article>
+
+                <article class="oneui-panel metric-tile">
+                  <div class="metric-header">
+                    <i data-lucide="gauge" aria-hidden="true"></i>
+                    <span>Pressure</span>
+                  </div>
+                  <p class="metric-value" id="metric-pressure">-- hPa</p>
+                  <p class="metric-sub" id="metric-pressure-note">Sea-level barometric</p>
+                </article>
+
+                <article class="oneui-panel metric-tile">
+                  <div class="metric-header">
+                    <i data-lucide="wind-arrow-down" aria-hidden="true"></i>
+                    <span>Air Quality</span>
+                  </div>
+                  <p class="metric-value" id="metric-aqi">--</p>
+                  <p class="metric-sub" id="metric-aqi-note">US AQI &amp; PM2.5</p>
+                </article>
+
+                <article class="oneui-panel metric-tile">
+                  <div class="metric-header">
+                    <i data-lucide="cloud" aria-hidden="true"></i>
+                    <span>Cloud Cover</span>
+                  </div>
+                  <p class="metric-value" id="cloud-cover-value">--%</p>
+                  <p class="metric-sub">Total sky fraction</p>
+                </article>
+
+                <article class="oneui-panel metric-tile">
+                  <div class="metric-header">
+                    <i data-lucide="cloud-rain" aria-hidden="true"></i>
+                    <span>Precipitation</span>
+                  </div>
+                  <p class="metric-value" id="precipitation-value">-- mm</p>
+                  <p class="metric-sub">Current hour volume</p>
+                </article>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Live weather &amp; air-quality telemetry by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</p>
+        <p id="last-updated">Waiting for live update...</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMIO — Concept B: Modern &amp; Dynamic (Design Prototype)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #059669;
+      --dark-panel: #0f172a;
+      --radius: 12px;
+      --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    button { font-family: inherit; cursor: pointer; }
+    .proto-banner {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 12px;
+      padding: 6px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .proto-banner a { color: #93c5fd; text-decoration: none; font-weight: 600; }
+    .shell {
+      display: grid;
+      grid-template-columns: 244px minmax(0, 1fr);
+      min-height: calc(100vh - 30px);
+    }
+    aside.sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: calc(100vh - 30px);
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 8px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .side-group-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      padding: 0 10px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .side-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border: 0;
+      background: transparent;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 2px;
+      transition: all 0.14s ease;
+    }
+    .side-btn:hover { background: #f1f5f9; color: var(--ink); }
+    .side-btn.active { background: var(--primary-soft); color: var(--primary); }
+    .side-footer {
+      margin-top: auto;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+    }
+    .workspace { display: flex; flex-direction: column; min-width: 0; }
+    .util-bar {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .search-mock {
+      background: #f1f5f9;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 13px;
+      color: #64748b;
+      min-width: 240px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: var(--ink);
+    }
+    .chip-blue { background: var(--primary-soft); color: var(--primary); }
+    .chip-green { background: #ecfdf5; color: var(--accent); }
+    main.content { padding: 28px; max-width: 1180px; width: 100%; }
+    .screen { display: none; animation: rise 0.18s ease; }
+    .screen.active { display: block; }
+    @keyframes rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero-dark {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1e3a8a 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .hero-dark h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.12; margin: 10px 0 14px; letter-spacing: -0.03em; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-light { background: #ffffff; color: #0f172a; }
+    .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+    .btn-ghost:hover { background: #f8fafc; }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .stat-num { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0; }
+    .bars { display: flex; align-items: flex-end; gap: 10px; height: 110px; padding-top: 16px; }
+    .bar { flex: 1; background: #dbeafe; border-radius: 6px 6px 0 0; position: relative; }
+    .bar.hi { background: var(--primary); }
+    .bar span { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--muted); }
+    .ide-shell {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      box-shadow: var(--shadow);
+    }
+    .ide-top {
+      background: #1e293b;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .ide-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 320px; }
+    textarea.ide-code {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      background: #0b1120;
+      color: #e2e8f0;
+      border: 0;
+      border-right: 1px solid #1e293b;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    iframe.ide-preview { width: 100%; height: 100%; min-height: 320px; border: 0; background: #fff; }
+    .swatch { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-right: 12px; }
+    .swatch i { width: 18px; height: 18px; border-radius: 5px; display: inline-block; border: 1px solid var(--line); }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+      aside.sidebar {
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 12px;
+      }
+      .side-nav-wrap { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 4px; }
+      .side-btn { width: auto; white-space: nowrap; }
+      .side-group-label, .side-footer { display: none; }
+      .util-bar { padding: 10px 16px; }
+      .search-mock { min-width: 0; flex: 1; }
+      main.content { padding: 18px 14px 60px; }
+      .hero-dark, .grid-2, .grid-3, .grid-4, .ide-grid { grid-template-columns: 1fr; }
+      .hero-dark { padding: 26px; }
+      textarea.ide-code { border-right: 0; border-bottom: 1px solid #1e293b; min-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="proto-banner">
+    <span><strong>CONCEPT B — Modern &amp; Dynamic</strong> · Design Exploration Prototype (sample data only, no backend/payments/server runner)</span>
+    <a href="../index.html">← All Concepts &amp; Comparison</a>
+  </div>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <a href="#landing" class="brand" data-go="landing">
+        <span class="brand-icon">L</span>
+        <span>LUMIO</span>
+      </a>
+      <div class="side-nav-wrap">
+        <div class="side-group-label">Explore Views</div>
+        <button class="side-btn active" data-go="landing">◆ Landing</button>
+        <button class="side-btn" data-go="dashboard">▦ Dashboard</button>
+        <button class="side-btn" data-go="course">▤ Course Detail</button>
+        <button class="side-btn" data-go="lesson">▶ Lesson Player</button>
+        <button class="side-btn" data-go="playground">‹/› Playground</button>
+        <button class="side-btn" data-go="community">◎ Community</button>
+        <button class="side-btn" data-go="achievements">★ Achievements</button>
+      </div>
+      <div class="side-footer">
+        <div style="font-weight:700; margin-bottom:4px;">Level 6 · 1,240 XP</div>
+        <div style="color:var(--muted);">260 XP to Level 7</div>
+        <div style="height:6px; background:#e2e8f0; border-radius:99px; margin-top:8px; overflow:hidden;">
+          <div style="width:74%; height:100%; background:var(--primary);"></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <div class="util-bar">
+        <div class="search-mock">Search courses, Python challenges, discussions…</div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="chip chip-green">● 9-day streak</span>
+          <span class="chip chip-blue">1,240 XP</span>
+        </div>
+      </div>
+
+      <main class="content">
+        <!-- 1. LANDING -->
+        <section class="screen active" id="screen-landing">
+          <div class="hero-dark">
+            <div>
+              <span class="chip" style="background:rgba(255,255,255,0.14); color:#fff;">Learn · Practice · Achieve · Connect</span>
+              <h1>Master modern skills inside one focused workspace.</h1>
+              <p style="color:#cbd5e1; margin:0 0 22px;">
+                Structured courses, real-time coding labs, server-verified assessments, and a privacy-conscious learner community.
+              </p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-light" data-go="dashboard">Open Dashboard</button>
+                <button class="btn btn-primary" data-go="playground">Launch Playground</button>
+              </div>
+            </div>
+            <div style="background:rgba(15,23,42,0.65); border:1px solid rgba(255,255,255,0.14); border-radius:12px; padding:20px;">
+              <div style="font-size:12px; color:#93c5fd; font-weight:700; margin-bottom:10px;">WEEKLY VELOCITY (SAMPLE)</div>
+              <div class="bars" style="margin-bottom:24px;">
+                <div class="bar" style="height:40%; background:#334155;"><span>M</span></div>
+                <div class="bar" style="height:65%; background:#3b82f6;"><span>T</span></div>
+                <div class="bar" style="height:50%; background:#334155;"><span>W</span></div>
+                <div class="bar" style="height:90%; background:#60a5fa;"><span>T</span></div>
+                <div class="bar" style="height:75%; background:#3b82f6;"><span>F</span></div>
+                <div class="bar" style="height:45%; background:#334155;"><span>S</span></div>
+                <div class="bar hi" style="height:60%; background:#38bdf8;"><span>S</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top:20px;">
+            <div class="card">
+              <span class="chip chip-blue">Interactive IDE</span>
+              <h3 style="margin:12px 0 6px;">5 Languages</h3>
+              <p style="color:var(--muted); font-size:13.5px; margin:0;">Python, Java, JavaScript, HTML &amp; CSS live preview with isolated server-side grading.</p>
+            </div>
+            <div class="card">
+              <span class="chip chip-green">Verified Ledger</span>
+              <h3 style="margin:12px 0 6px;">Honest Progress</h3>
+              <p style="color:var(--muted); font-size:13.5px; margin:0;">Append-only XP, timezone-aware streaks, and server-checked quiz grading.</p>
+            </div>
+            <div class="card">
+              <span class="chip">Privacy First</span>
+              <h3 style="margin:12px 0 6px;">Safe Community</h3>
+              <p style="color:var(--muted); font-size:13.5px; margin:0;">Public profiles separate from emails, with blocking, reporting, and moderation.</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:20px;">
+            <strong style="font-size:13px;">Concept B Design-System Sheet</strong>
+            <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <span class="swatch"><i style="background:#f1f5f9"></i>Slate #F1F5F9</span>
+              <span class="swatch"><i style="background:#2563eb"></i>Cobalt #2563EB</span>
+              <span class="swatch"><i style="background:#0f172a"></i>Navy #0F172A</span>
+              <span class="swatch"><i style="background:#059669"></i>Emerald #059669</span>
+            </div>
+            <p style="font-size:12.5px; color:var(--muted); margin:10px 0 0;">Font: Plus Jakarta Sans + JetBrains Mono · Persistent left sidebar · 12px card radius · Dark-mode IDE split pane.</p>
+          </div>
+        </section>
+
+        <!-- 2. DASHBOARD -->
+        <section class="screen" id="screen-dashboard">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+            <div>
+              <h1 style="margin:0; font-size:28px;">Learner Dashboard</h1>
+              <p style="margin:4px 0 0; color:var(--muted); font-size:14px;">Welcome back, Aarav. Your momentum is up 18% this week.</p>
+            </div>
+            <button class="btn btn-primary" data-go="lesson">Continue Learning →</button>
+          </div>
+          <div class="grid-4" style="margin-bottom:20px;">
+            <div class="card"><span style="font-size:12px; color:var(--muted);">Streak</span><div class="stat-num">9d</div><span class="chip chip-green">On track</span></div>
+            <div class="card"><span style="font-size:12px; color:var(--muted);">Verified XP</span><div class="stat-num">1,240</div><span class="chip chip-blue">Level 6</span></div>
+            <div class="card"><span style="font-size:12px; color:var(--muted);">Challenges</span><div class="stat-num">14</div><span class="chip">Python · JS</span></div>
+            <div class="card"><span style="font-size:12px; color:var(--muted);">Completion</span><div class="stat-num">68%</div><span class="chip">HTML &amp; CSS</span></div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin:0 0 12px;">Weekly Study Minutes</h3>
+              <div class="bars" style="margin-bottom:24px;">
+                <div class="bar" style="height:48%;"><span>Mon</span></div>
+                <div class="bar hi" style="height:82%;"><span>Tue</span></div>
+                <div class="bar" style="height:60%;"><span>Wed</span></div>
+                <div class="bar hi" style="height:95%;"><span>Thu</span></div>
+                <div class="bar" style="height:70%;"><span>Fri</span></div>
+                <div class="bar" style="height:40%;"><span>Sat</span></div>
+                <div class="bar hi" style="height:55%;"><span>Sun</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <h3 style="margin:0 0 12px;">Active Courses</h3>
+              <div style="display:grid; gap:12px;">
+                <div style="padding:12px; border:1px solid var(--line); border-radius:9px; display:flex; justify-content:space-between; align-items:center;">
+                  <div><strong>HTML &amp; CSS Systems</strong><div style="font-size:12px; color:var(--muted);">68% · Module 2</div></div>
+                  <button class="btn btn-ghost btn-sm" data-go="lesson">Resume</button>
+                </div>
+                <div style="padding:12px; border:1px solid var(--line); border-radius:9px; display:flex; justify-content:space-between; align-items:center;">
+                  <div><strong>Python Data Structures</strong><div style="font-size:12px; color:var(--muted);">32% · Lab 3</div></div>
+                  <button class="btn btn-ghost btn-sm" data-go="playground">Open Lab</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. COURSE DETAIL -->
+        <section class="screen" id="screen-course">
+          <div class="card">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+              <span class="chip chip-blue">Web Engineering</span>
+              <span class="chip chip-green">Free</span>
+              <span class="chip">Beginner</span>
+            </div>
+            <h1 style="margin:0 0 10px; font-size:32px;">Modern HTML &amp; CSS Architecture</h1>
+            <p style="color:var(--muted); max-width:65ch;">Build responsive, accessible, production-grade layouts with semantic HTML, CSS Grid, Flexbox, and live interactive labs.</p>
+            <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+              <button class="btn btn-primary" data-go="lesson">Enroll Free &amp; Start</button>
+              <button class="btn btn-ghost" data-go="playground">Try Interactive Lab</button>
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:18px;">
+            <div class="card"><strong>Module 1</strong><p style="color:var(--muted); font-size:13px;">Semantic HTML, landmarks, accessible forms.</p></div>
+            <div class="card"><strong>Module 2</strong><p style="color:var(--muted); font-size:13px;">CSS Grid, Flexbox &amp; fluid typography.</p></div>
+            <div class="card"><strong>Module 3</strong><p style="color:var(--muted); font-size:13px;">Design tokens, themes &amp; capstone lab.</p></div>
+          </div>
+        </section>
+
+        <!-- 4. LESSON -->
+        <section class="screen" id="screen-lesson">
+          <div class="card">
+            <span class="chip chip-blue">Module 2 · Lesson 2</span>
+            <h1 style="margin:10px 0 8px; font-size:28px;">Responsive Split Layouts with CSS Grid</h1>
+            <div style="background:#0f172a; color:#cbd5e1; border-radius:10px; padding:26px; text-align:center; margin:16px 0;">
+              <div style="font-size:13px; color:#93c5fd; margin-bottom:6px;">VIDEO PLAYER SLOT (Sample — captions supported)</div>
+              <div style="font-size:18px; font-weight:700;">08:42 · Grid Areas &amp; Mobile Stacking</div>
+            </div>
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:14px;">
+              <button class="btn btn-primary btn-sm" id="complete-b">Complete Lesson (+20 XP)</button>
+              <span id="status-b" style="font-size:13px; color:var(--accent); font-weight:600;"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. PLAYGROUND -->
+        <section class="screen" id="screen-playground">
+          <div class="ide-shell">
+            <div class="ide-top">
+              <div style="display:flex; gap:8px; align-items:center;">
+                <strong style="font-size:13.5px;">practice-card.html</strong>
+                <span class="chip" style="background:#334155; color:#93c5fd;">HTML + CSS Live Sandbox</span>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-ghost btn-sm" style="color:#e2e8f0; border-color:#475569;" id="reset-b">Reset</button>
+                <button class="btn btn-primary btn-sm" id="run-b">▶ Run Preview</button>
+              </div>
+            </div>
+            <div class="ide-grid">
+              <textarea id="code-b" class="ide-code">&lt;style&gt;
+  body { margin:0; font-family:system-ui,sans-serif; background:#0f172a; color:#f8fafc; display:grid; place-items:center; min-height:100vh; }
+  .box { background:#1e293b; border:1px solid #334155; padding:24px 28px; border-radius:12px; width:82%; }
+  .tag { display:inline-block; background:#2563eb; color:#fff; font-size:11px; padding:3px 9px; border-radius:99px; }
+&lt;/style&gt;
+&lt;div class="box"&gt;
+  &lt;span class="tag"&gt;LUMIO LAB&lt;/span&gt;
+  &lt;h2 style="margin:10px 0 6px;"&gt;Dynamic Split Workspace&lt;/h2&gt;
+  &lt;p style="color:#94a3b8; margin:0;"&gt;Sandboxed iframe preview — Python/Java grading unavailable in prototype.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+              <iframe id="preview-b" class="ide-preview" sandbox="allow-scripts" title="Concept B live preview"></iframe>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. COMMUNITY -->
+        <section class="screen" id="screen-community">
+          <div class="grid-2">
+            <div class="card">
+              <span class="chip chip-blue">Ananya R. · 2h ago</span>
+              <p style="margin:12px 0;">Built my first responsive sidebar with CSS Grid today—zero JavaScript layout hacks!</p>
+              <button class="btn btn-ghost btn-sm b-like" data-n="19">▲ Upvote (19)</button>
+            </div>
+            <div class="card">
+              <span class="chip chip-green">Rohan K. · 5h ago</span>
+              <p style="margin:12px 0;">Tip: always test Python edge cases with empty lists and duplicate keys before hitting submit.</p>
+              <button class="btn btn-ghost btn-sm b-like" data-n="31">▲ Upvote (31)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. ACHIEVEMENTS -->
+        <section class="screen" id="screen-achievements">
+          <div class="card" style="margin-bottom:18px;">
+            <h1 style="margin:0 0 6px; font-size:28px;">Achievements &amp; Opt-In Leaderboard</h1>
+            <p style="color:var(--muted); margin:0;">All XP rewards are append-only and server-verified. Public ranking is opt-in only.</p>
+          </div>
+          <div class="grid-3">
+            <div class="card"><span class="chip chip-green">Unlocked</span><h3 style="margin:10px 0 4px;">Fast Starter</h3><p style="font-size:13px; color:var(--muted); margin:0;">Completed 3 lessons in your first week.</p></div>
+            <div class="card"><span class="chip chip-blue">Unlocked</span><h3 style="margin:10px 0 4px;">9-Day Streak</h3><p style="font-size:13px; color:var(--muted); margin:0;">Consistent daily practice logged in UTC+5:30.</p></div>
+            <div class="card" style="opacity:0.6;"><span class="chip">Locked</span><h3 style="margin:10px 0 4px;">Polyglot Coder</h3><p style="font-size:13px; color:var(--muted); margin:0;">Solve challenges in 3 different languages.</p></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sideBtns = document.querySelectorAll('.side-btn');
+    const screens = document.querySelectorAll('.screen');
+    function go(name) {
+      screens.forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
+      sideBtns.forEach(b => b.classList.toggle('active', b.dataset.go === name));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', (e) => { e.preventDefault(); go(el.dataset.go); }));
+    const codeB = document.getElementById('code-b');
+    const previewB = document.getElementById('preview-b');
+    const initB = codeB.value;
+    const runB = () => previewB.srcdoc = codeB.value;
+    document.getElementById('run-b').addEventListener('click', runB);
+    document.getElementById('reset-b').addEventListener('click', () => { codeB.value = initB; runB(); });
+    runB();
+    document.getElementById('complete-b').addEventListener('click', () => {
+      document.getElementById('status-b').textContent = '✓ Marked complete (local prototype state)';
+    });
+    document.querySelectorAll('.b-like').forEach(btn => btn.addEventListener('click', () => {
+      const on = btn.dataset.on === '1';
+      const n = Number(btn.dataset.n) + (on ? -1 : 1);
+      btn.dataset.n = String(n);
+      btn.dataset.on = on ? '0' : '1';
+      btn.textContent = (on ? '▲ Upvote (' : '▲ Upvoted (') + n + ')';
+    }));
+  </script>
+</body>
+</html>
