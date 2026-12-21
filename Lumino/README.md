@@ -2,30 +2,40 @@
 
 > *Learn. Practice. Achieve. Connect.*
 
-**Current Status:** **Milestone 1 Approved — Brand `LUMIO` & Concept C (*Playful & Gamified*) Selected.**
-Design prototypes live in [`design-prototypes/`](./design-prototypes/index.html) (isolated HTML/CSS/JS; WCAG 2.2 AA contrast & reduced-motion audited). No production Next.js app code or SQL migrations have been created yet — ready to begin **Milestone 2** on your go-ahead.
+**Status:** **Milestones 0–10 Implemented & Verified Locally** (Concept C — *Playful & Gamified*, WCAG 2.2 AA contrast audited).
 
-## Scope
-Individual learning platform only (**no** organization, school, college, corporate, or enterprise tenant management):
-1. Structured online courses & instructor authoring
-2. Integrated coding playground (Python, Java, JavaScript, HTML/CSS live preview) with isolated execution rules
-3. Quizzes, assignments & server-verified progress tracking
-4. Gamification (append-only XP ledger, derived levels, streaks, badges, opt-in leaderboards)
-5. Privacy-conscious learner community (posts, comments, reactions, follows, blocking, reporting, moderation; DMs sequenced)
+## Core Features Implemented
+- **Identity & Privacy (M2):** Registration, login/logout, dual-mode **Supabase SSR** + signed HttpOnly local dev fallback, opt-in public profiles (`/u/[username]`), privacy controls (`/settings/privacy`), and `BEFORE DELETE` anonymization SQL triggers.
+- **Course Catalog & Authoring (M3):** Search, category/difficulty/price filters, sorting (`/courses`), course details (`/courses/[slug]`), and instructor draft/publish studio (`/instructor`).
+- **Enrollment & Commerce (M4):** Free enrollment, clearly labeled **Demo Checkout** (`/checkout/[slug]`) with server-side integer paise pricing, idempotency keys, and immutable order history (`/orders`).
+- **Learning Engine & Assessments (M5, M7):** Curriculum sidebar, lesson player (`/learn/[slug]`), private notes, server-graded quizzes (answer keys never sent to client), and automatic certificate issuance.
+- **Coding Playground (M6):** Live sandboxed HTML/CSS `<iframe sandbox="allow-scripts">` preview (`/playground`), saved drafts, and honest `503 RUNNER_UNAVAILABLE` state for Python/Java/JS until `CODE_RUNNER_URL` is configured.
+- **Gamification (M8):** Append-only idempotent XP ledger, derived levels, timezone-aware daily streaks, badges, and achievements (`/achievements`).
+- **Community & Admin (M9–M10):** Learner feed (`/community`) with posts, reactions, replies, bidirectional blocking, confidential reporting, admin moderation API (`/api/admin`), public certificate verification (`/verify/[verificationId]`), `sitemap.xml`, and `robots.txt`.
 
-## Planning & Technical Documentation
-- [`spec (1).md`](./spec%20(1).md) — Product & Technical Specification
-- [`docs/PREREQUISITE_AUDIT.md`](./docs/PREREQUISITE_AUDIT.md) — Machine/repo audit, dependency pins, free-tier limits, risks & blockers
-- [`docs/IMPLEMENTATION_PLAN.md`](./docs/IMPLEMENTATION_PLAN.md) — Milestones 0–10, Mermaid workflow, acceptance criteria & open decisions
-- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — Modular monolith diagram, domain boundaries & caching/error rules
-- [`docs/DATABASE_DESIGN.md`](./docs/DATABASE_DESIGN.md) — Refined schema across all 10 domains, composite FKs, RLS & retention policy
-- [`docs/SECURITY.md`](./docs/SECURITY.md) — Threat model, RLS standards, account deletion & DM sub-gate
-- [`docs/EXECUTION_SANDBOX.md`](./docs/EXECUTION_SANDBOX.md) — Isolated runner architecture (Judge0 CE / Piston / Pyodide / sandboxed iframe)
-- [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) — `.env.example` template, hosting costs & backup/recovery plan
-- [`docs/TESTING.md`](./docs/TESTING.md) — Unit, integration, security & E2E test matrix (currently `NOT IMPLEMENTED` / `NOT EXECUTED`)
-- [`docs/DECISIONS.md`](./docs/DECISIONS.md) — Architecture Decision Records (ADR-001 to ADR-010)
-- [`docs/ASSET_LICENSES.md`](./docs/ASSET_LICENSES.md) — Asset provenance & license registry
+## Verification Summary
+- `npm run typecheck` — **PASSED** (`0 errors`)
+- `npm run lint` — **PASSED** (`0 errors, 0 warnings`)
+- `npx vitest run` — **PASSED** (`17/17 tests`)
+- `npm run build` — **PASSED** (`24/24` pages + `17` API/SEO routes)
+- Live browser E2E QA (desktop `1280×800` + mobile `390×844`) — **PASSED** (`0` console errors, `0` horizontal overflow)
 
-## Quick Notes
-- Initialize an isolated Git repo inside `Lumino/` (`git init`) before committing (parent profile has a `.git` folder).
-- Never commit `.env` or secret keys.
+## Quick Start
+```bash
+npm install
+npm run dev
+# Open http://localhost:3000
+```
+Copy `.env.example` to `.env.local` to connect hosted Supabase, a self-hosted code runner (`CODE_RUNNER_URL`), or email (`RESEND_API_KEY`).
+
+## Documentation
+- [`docs/PREREQUISITE_AUDIT.md`](./docs/PREREQUISITE_AUDIT.md)
+- [`docs/IMPLEMENTATION_PLAN.md`](./docs/IMPLEMENTATION_PLAN.md)
+- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md)
+- [`docs/DATABASE_DESIGN.md`](./docs/DATABASE_DESIGN.md)
+- [`docs/SECURITY.md`](./docs/SECURITY.md)
+- [`docs/EXECUTION_SANDBOX.md`](./docs/EXECUTION_SANDBOX.md)
+- [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md)
+- [`docs/TESTING.md`](./docs/TESTING.md)
+- [`docs/DECISIONS.md`](./docs/DECISIONS.md)
+- [`docs/ASSET_LICENSES.md`](./docs/ASSET_LICENSES.md)

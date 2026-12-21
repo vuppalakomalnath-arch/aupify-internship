@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #fffbf5;
+  --color-surface: #ffffff;
+  --color-ink: #1e1b2e;
+  --color-muted: #56516d;
+  --color-coral: #ff6b4a;
+  --color-amber: #f59e0b;
+  --color-amber-soft: #fde68a;
+  --color-teal: #0f766e;
+  --color-teal-soft: #ccfbf1;
+  --color-violet: #7c3aed;
+  --color-violet-soft: #ddd6fe;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: #fffbf5;
+  color: #1e1b2e;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 3px solid #7c3aed;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.lumio-card {
+  background: #ffffff;
+  border: 2px solid #1e1b2e;
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 #1e1b2e;
+}
+
+.lumio-card-calm {
+  background: #ffffff;
+  border: 1.5px solid #e2dce8;
+  border-radius: 14px;
+}
+
+.lumio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid #1e1b2e;
+  border-radius: 12px;
+  box-shadow: 2px 2px 0 #1e1b2e;
+  font-weight: 700;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  cursor: pointer;
+}
+
+.lumio-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #1e1b2e;
+}
+
+.lumio-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #1e1b2e;
+}
+
+.lumio-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.lumio-pill-nav {
+  background: #ffffff;
+  border: 2px solid #1e1b2e;
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 #1e1b2e;
+}
