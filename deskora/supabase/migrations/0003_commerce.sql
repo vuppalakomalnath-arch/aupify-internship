@@ -2,7 +2,7 @@
 -- Child tables cart_items and order_items carry NO owner_id column.
 -- All currency stored in integer paise. Demo checkout never collects card numbers/CVV.
 
-CREATE TABLE IF NOT EXISTS public.carts (
+CREATE TABLE IF NOT EXISTS deskora.carts (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   owner_id uuid REFERENCES auth.users(id) ON DELETE CASCADE,
   guest_token_hash text UNIQUE CHECK (guest_token_hash IS NULL OR char_length(guest_token_hash) = 64),
@@ -13,21 +13,21 @@ CREATE TABLE IF NOT EXISTS public.carts (
   CHECK (guest_token_hash IS NULL OR expires_at IS NOT NULL)
 );
 
-CREATE TABLE IF NOT EXISTS public.cart_items (
+CREATE TABLE IF NOT EXISTS deskora.cart_items (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  cart_id uuid NOT NULL REFERENCES public.carts(id) ON DELETE CASCADE,
-  product_id uuid NOT NULL REFERENCES public.products(id) ON DELETE RESTRICT,
+  cart_id uuid NOT NULL REFERENCES deskora.carts(id) ON DELETE CASCADE,
+  product_id uuid NOT NULL REFERENCES deskora.products(id) ON DELETE RESTRICT,
   variant_id uuid NOT NULL,
   quantity integer NOT NULL CHECK (quantity BETWEEN 1 AND 99),
   created_at timestamptz NOT NULL DEFAULT now(),
   UNIQUE (cart_id, product_id, variant_id),
   CONSTRAINT fk_cart_items_product_variant
     FOREIGN KEY (product_id, variant_id)
-    REFERENCES public.product_variants (product_id, id)
+    REFERENCES deskora.product_variants (product_id, id)
     ON DELETE RESTRICT
 );
 
-CREATE TABLE IF NOT EXISTS public.orders (
+CREATE TABLE IF NOT EXISTS deskora.orders (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   order_ref text NOT NULL UNIQUE,
   owner_id uuid REFERENCES auth.users(id) ON DELETE SET NULL,
@@ -57,10 +57,10 @@ CREATE TABLE IF NOT EXISTS public.orders (
   CHECK (NOT (is_user_deleted = true AND owner_id IS NOT NULL))
 );
 
-CREATE TABLE IF NOT EXISTS public.order_items (
+CREATE TABLE IF NOT EXISTS deskora.order_items (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  order_id uuid NOT NULL REFERENCES public.orders(id) ON DELETE RESTRICT,
-  product_id uuid REFERENCES public.products(id) ON DELETE SET NULL,
+  order_id uuid NOT NULL REFERENCES deskora.orders(id) ON DELETE RESTRICT,
+  product_id uuid REFERENCES deskora.products(id) ON DELETE SET NULL,
   variant_id uuid,
   product_name_snapshot text NOT NULL,
   variant_name_snapshot text,
@@ -72,6 +72,6 @@ CREATE TABLE IF NOT EXISTS public.order_items (
   -- PG 15+ composite FK: ensures variant belongs to product_id; clears ONLY variant_id on variant delete.
   CONSTRAINT fk_order_items_product_variant
     FOREIGN KEY (product_id, variant_id)
-    REFERENCES public.product_variants (product_id, id)
+    REFERENCES deskora.product_variants (product_id, id)
     ON DELETE SET NULL (variant_id)
 );

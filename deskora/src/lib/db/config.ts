@@ -22,6 +22,7 @@ export function createSupabaseServerClient() {
     throw new Error('Supabase URL and anon key are not configured.');
   }
   return createClient(url, anonKey, {
+    db: { schema: 'deskora' },
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }
@@ -39,6 +40,7 @@ export function createSupabaseServiceClient() {
     throw new Error('SUPABASE_SERVICE_ROLE_KEY is required for trusted server mutations.');
   }
   return createClient(url, serviceKey, {
+    db: { schema: 'deskora' },
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }

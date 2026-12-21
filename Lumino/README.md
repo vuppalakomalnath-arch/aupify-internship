@@ -16,9 +16,11 @@
 ## Verification Summary
 - `npm run typecheck` — **PASSED** (`0 errors`)
 - `npm run lint` — **PASSED** (`0 errors, 0 warnings`)
-- `npx vitest run` — **PASSED** (`17/17 tests`)
-- `npm run build` — **PASSED** (`24/24` pages + `17` API/SEO routes)
-- Live browser E2E QA (desktop `1280×800` + mobile `390×844`) — **PASSED** (`0` console errors, `0` horizontal overflow)
+- `npx vitest run` — **PASSED** (`19/19 tests`, incl. Razorpay HMAC-SHA256 verification)
+- `npm run build` — **PASSED** (`27/27` routes)
+- **Live browser E2E QA** (desktop `1280×800` & mobile `390×844`) — **PASSED** (`0` console errors, `0` horizontal overflow)
+- **Live Supabase (`lumio` schema, 29 tables)** — **PASSED** (`HTTP 200 OK` for both `anon` & `service_role`)
+- **Razorpay Test Mode (`rzp_test_...`)** — **PASSED** (`HTTP 200 AUTHENTICATED OK`, Checkout + HMAC-SHA256 verify + idempotent webhook APIs)
 
 ## Quick Start
 ```bash

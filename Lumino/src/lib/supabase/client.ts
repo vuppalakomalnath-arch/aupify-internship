@@ -6,5 +6,7 @@ export function createSupabaseBrowserClient() {
   if (!env.isSupabaseConfigured) {
     throw new Error('Supabase environment variables are not configured.');
   }
-  return createBrowserClient(env.supabaseUrl, env.supabaseAnonKey);
+  return createBrowserClient(env.supabaseUrl, env.supabaseAnonKey, {
+    db: { schema: 'lumio' },
+  });
 }

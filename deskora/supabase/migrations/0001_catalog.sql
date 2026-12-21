@@ -1,10 +1,14 @@
+-- Isolated schema for DESKORA (safe to share one Supabase database)
+CREATE SCHEMA IF NOT EXISTS deskora;
+GRANT USAGE ON SCHEMA deskora TO anon, authenticated;
+
 -- DESKORA Migration 0001: Public Catalog Schema
 -- Uniform UUID PK/FK strategy. Integer minor currency units (paise).
 -- Target: PostgreSQL 15+ (Supabase default: PostgreSQL 17).
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
-CREATE TABLE IF NOT EXISTS public.product_categories (
+CREATE TABLE IF NOT EXISTS deskora.product_categories (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   slug text NOT NULL UNIQUE,
   name text NOT NULL,
@@ -17,11 +21,11 @@ CREATE TABLE IF NOT EXISTS public.product_categories (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
-CREATE TABLE IF NOT EXISTS public.products (
+CREATE TABLE IF NOT EXISTS deskora.products (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   slug text NOT NULL UNIQUE,
   sku text NOT NULL UNIQUE,
-  category_id uuid NOT NULL REFERENCES public.product_categories(id) ON DELETE RESTRICT,
+  category_id uuid NOT NULL REFERENCES deskora.product_categories(id) ON DELETE RESTRICT,
   name text NOT NULL,
   short_description text NOT NULL,
   description text NOT NULL,
@@ -46,9 +50,9 @@ CREATE TABLE IF NOT EXISTS public.products (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
-CREATE TABLE IF NOT EXISTS public.product_variants (
+CREATE TABLE IF NOT EXISTS deskora.product_variants (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  product_id uuid NOT NULL REFERENCES public.products(id) ON DELETE CASCADE,
+  product_id uuid NOT NULL REFERENCES deskora.products(id) ON DELETE CASCADE,
   sku text NOT NULL UNIQUE,
   name text NOT NULL,
   finish_key text NOT NULL,
@@ -61,12 +65,12 @@ CREATE TABLE IF NOT EXISTS public.product_variants (
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_product_variants_one_default
-  ON public.product_variants (product_id)
+  ON deskora.product_variants (product_id)
   WHERE is_default = true;
 
-CREATE TABLE IF NOT EXISTS public.product_assets (
+CREATE TABLE IF NOT EXISTS deskora.product_assets (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  product_id uuid NOT NULL REFERENCES public.products(id) ON DELETE CASCADE,
+  product_id uuid NOT NULL REFERENCES deskora.products(id) ON DELETE CASCADE,
   asset_type text NOT NULL CHECK (asset_type IN ('image', 'procedural', 'glb')),
   is_primary boolean NOT NULL DEFAULT false,
   model_key text,
@@ -83,7 +87,7 @@ CREATE TABLE IF NOT EXISTS public.product_assets (
   model_version integer NOT NULL DEFAULT 1 CHECK (model_version >= 1)
 );
 
-CREATE TABLE IF NOT EXISTS public.workspace_presets (
+CREATE TABLE IF NOT EXISTS deskora.workspace_presets (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   slug text NOT NULL UNIQUE,
   role_key text NOT NULL,
@@ -100,7 +104,7 @@ CREATE TABLE IF NOT EXISTS public.workspace_presets (
   is_published boolean NOT NULL DEFAULT true
 );
 
-CREATE TABLE IF NOT EXISTS public.guides (
+CREATE TABLE IF NOT EXISTS deskora.guides (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   slug text NOT NULL UNIQUE,
   title text NOT NULL,

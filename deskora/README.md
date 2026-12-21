@@ -14,7 +14,7 @@ DESKORA is a workspace discovery, deterministic recommendation, interactive 3D d
 ## Tech Stack
 - **Frontend:** Next.js 16.5.3 (App Router), React 19.3.1, TypeScript 5.9.3 (strict), Tailwind CSS v4, Lucide React
 - **3D:** Three.js 0.187.0, React Three Fiber 9.8.2, Drei 10.7.9, Zustand 5.1.0
-- **Validation & Data:** Zod 4.6.7, dual-mode repository (`local` `.data/deskora-db.json` store with scrypt auth + `supabase` hardened PostgreSQL 15+/17 migrations in `supabase/migrations/0001–0004.sql`)
+- **Validation & Data:** Zod 4.6.7, dual-mode repository (`local` `.data/deskora-db.json` store with scrypt auth + `supabase` hardened PostgreSQL 17 migrations in `supabase/migrations/0001–0004.sql` under the isolated **`deskora`** schema — **verified live `HTTP 200 OK`**, 14 tables, shared cleanly alongside `lumio` with zero collisions)
 - **Testing:** Vitest 5 (20 unit tests), Testing Library, Playwright (system Chrome channel), ESLint 9, Prettier
 
 ## Local Setup & Commands

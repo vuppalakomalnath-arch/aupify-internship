@@ -2,14 +2,14 @@
 -- Guest workspaces remain local-only in browser localStorage until sign-in merge.
 -- Child table workspace_items carries NO owner_id column; ownership inherited from workspaces.
 
-CREATE TABLE IF NOT EXISTS public.profiles (
+CREATE TABLE IF NOT EXISTS deskora.profiles (
   id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   display_name text CHECK (display_name IS NULL OR char_length(trim(display_name)) <= 120),
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
-CREATE TABLE IF NOT EXISTS public.workspace_profiles (
+CREATE TABLE IF NOT EXISTS deskora.workspace_profiles (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   owner_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   roles text[] NOT NULL DEFAULT '{}',
@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS public.workspace_profiles (
   UNIQUE (id, owner_id)
 );
 
-CREATE TABLE IF NOT EXISTS public.workspaces (
+CREATE TABLE IF NOT EXISTS deskora.workspaces (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   owner_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   profile_id uuid,
@@ -56,14 +56,14 @@ CREATE TABLE IF NOT EXISTS public.workspaces (
   -- PG 15+ composite FK: enforces matching owner at engine level; clears ONLY profile_id on delete.
   CONSTRAINT fk_workspaces_profile_owner
     FOREIGN KEY (profile_id, owner_id)
-    REFERENCES public.workspace_profiles (id, owner_id)
+    REFERENCES deskora.workspace_profiles (id, owner_id)
     ON DELETE SET NULL (profile_id)
 );
 
-CREATE TABLE IF NOT EXISTS public.workspace_items (
+CREATE TABLE IF NOT EXISTS deskora.workspace_items (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  workspace_id uuid NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
-  product_id uuid NOT NULL REFERENCES public.products(id) ON DELETE RESTRICT,
+  workspace_id uuid NOT NULL REFERENCES deskora.workspaces(id) ON DELETE CASCADE,
+  product_id uuid NOT NULL REFERENCES deskora.products(id) ON DELETE RESTRICT,
   variant_id uuid,
   instance_key text NOT NULL CHECK (char_length(trim(instance_key)) BETWEEN 1 AND 120),
   pos_x double precision NOT NULL DEFAULT 0,
@@ -79,6 +79,6 @@ CREATE TABLE IF NOT EXISTS public.workspace_items (
   UNIQUE (workspace_id, instance_key),
   CONSTRAINT fk_workspace_items_product_variant
     FOREIGN KEY (product_id, variant_id)
-    REFERENCES public.product_variants (product_id, id)
+    REFERENCES deskora.product_variants (product_id, id)
     ON DELETE RESTRICT
 );

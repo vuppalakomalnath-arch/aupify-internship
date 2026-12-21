@@ -40,10 +40,12 @@ All 5 migrations (`0001`–`0005`) + `seed.sql` applied cleanly with `ON_ERROR_S
 | `T6_XP_FORGERY` — direct client `INSERT INTO xp_ledger` | **DENIED (PASS)** |
 | `T7_ANONYMIZED_PROFILE` & `T7_DETACHED_ORDER` — `BEFORE DELETE ON auth.users` triggers | **PASSED** (`Deleted Learner`, `owner_null=t`, `is_user_deleted=t`) |
 
-## 4. Remaining External Infrastructure Checks
+## 4. Live External Services Verification
 
-| Check | Status | Reason |
+| Check | Status | Details |
 |---|---|---|
-| Hosted Supabase project migration apply | **PENDING** | Waiting for user to sign in & paste keys into `.env.local` |
+| Hosted Supabase (`lumio` schema, 29 tables) | **PASSED** | `HTTP 200 OK` for both `anon` (`sb_publishable_...`) and `service_role` (`sb_secret_...`) |
+| Hosted Supabase (`deskora` schema, 14 tables) | **PASSED** | `HTTP 200 OK` for both `anon` and `service_role` in the same shared database |
+| Razorpay Test Mode (`rzp_test_...`) | **PASSED** | `HTTP 200 AUTHENTICATED OK`, HMAC-SHA256 unit tests passed |
 | Authoritative Python/Java/JS sandbox runner (`CODE_RUNNER_URL`) | **NOT EXECUTED** | No Judge0 CE / self-hosted Piston container running yet |
-| Live Razorpay/Stripe webhook signature & settlement tests | **NOT EXECUTED** | Waiting for Test/Live keys in `.env.local` |
+| Live Razorpay webhook (`RAZORPAY_WEBHOOK_SECRET`) | **PENDING** | Configure after deploying to a public HTTPS URL |
